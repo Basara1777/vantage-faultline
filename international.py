@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 from grid import index, one_game, time_ms
-from faultline import opening, hit, delay
+from faultline import opening, hit, delay, identity
 
 
 def select(root, event, team_id=None, map_name=None, lineup=None):
@@ -42,7 +42,7 @@ def overview(rounds):
     groups = defaultdict(list)
     for r in rounds:
         if not r["dirty"]:
-            key = (r["team"], r["map"], r["side"], tuple(r["lineup"]), tuple(r["roster"]), r["patch"])
+            key = (*identity(r), r["side"], r["patch"])
             groups[key].append(r)
     out = []
     for key, rows in groups.items():

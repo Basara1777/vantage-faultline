@@ -39,8 +39,7 @@ def replicate(root):
     groups = defaultdict(list)
     for job in select(root, "VCT Americas"):
         _, _, g, t = job
-        key = (t[0]["team_id"], g["map"], tuple(sorted(p["character_name"] for p in t)),
-               tuple(sorted(p["player_id"] for p in t)))
+        key = (t[0]["team_id"], g["map"], tuple(sorted((p["player_id"], p["character_name"]) for p in t)))
         groups[key].append(job)
     jobs = max(groups.values(), key=len)
     rounds = []

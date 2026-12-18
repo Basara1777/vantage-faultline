@@ -9,13 +9,18 @@ const extra = path.join(__dirname, 'local/replication.json')
 if (fs.existsSync(extra)) rounds.push(...JSON.parse(fs.readFileSync(extra)).rounds)
 async function check() {
   let checked = 0, casts = 0
-  for (const sid of new Set(rounds.map(r => r.series))) {
-    const rows = rounds.filter(r => r.series === sid)
+  const groupKey = r => JSON.stringify([r.series, r.session, r.game, r.team])
+  for (const key of new Set(rounds.map(groupKey))) {
+    const rows = rounds.filter(r => groupKey(r) === key)
+    const sid = rows[0].series
+    let session = 0
     const input = fs.createReadStream(path.join(process.argv[2], 'val', 'events_' + sid + '_grid.jsonl.zst'))
       .pipe(zlib.createZstdDecompress())
     let game, number, active, barrier, actors, team, lost, events
     for await (const line of readline.createInterface({ input })) {
       const m = JSON.parse(line)
+      if (m.events.some(e => e.type === 'grid-started-feed')) session++
+      if (session !== Number(rows[0].session)) continue
       for (const e of m.events) {
         if (e.type === 'series-started-game') {
           game = e.target.id
@@ -43,12 +48,12 @@ async function check() {
         if (!active) continue
         const ms = Date.parse(m.occurredAt) - barrier
         if (/killed-player$/.test(e.type) && lost === null) lost = ms
-        if (e.type === 'player-used-ability' && actors.has(e.actor.id)) events.push([e.id, ms, e.target.id])
+        if (e.type === 'player-used-ability' && actors.has(e.actor.id)) events.push([e.id, ms, e.target.id, e.actor.id])
         if (e.type === 'team-won-round') {
           const r = rows[number - 1]
           assert.ok(r.number === number && r.win === (team === e.actor.id))
           assert.ok(lost === r.first_loss && barrier === r.start)
-          assert.ok(JSON.stringify(events) === JSON.stringify(r.casts.map(c => [c.id, c.ms, c.ability])))
+          assert.ok(JSON.stringify(events) === JSON.stringify(r.casts.map(c => [c.id, c.ms, c.ability,c.player_id])))
           checked++
           casts += events.length
           active = false

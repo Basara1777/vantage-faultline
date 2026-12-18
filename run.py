@@ -11,7 +11,10 @@ from grid import extract
 
 
 def evaluate(data):
-    train, test = split([r for r in data["rounds"] if r["competition"] == "Game Changers NA"])
+    if data.get("scope") != "GC-NA-v2" or any(r["competition"] != "Game Changers NA"
+            or r["team_name"] != "Cloud9 GC" for r in data["rounds"]):
+        raise ValueError("Invalid audit scope. Rebuild the cache.")
+    train, test = split(data["rounds"])
     ranking = screen(train)
     keys = [ranking[0][2], max(ranking, key=lambda row: row[1])[2]]
     results: dict = dict(audit=data["audit"], candidates=len(ranking),
@@ -48,12 +51,13 @@ def card(row, ref, extension=True):
     third = opening(r).get("high-gear") if extension else None
     info["observed"] = [x, y, third] if extension else [x, y]
     extra = lane(third, 'c') if third else '<p>High Gear · unobserved in window</p>'
+    loss = "No elimination" if r["first_loss"] is None else f"First elimination {r['first_loss']/1000:.1f}s"
     return f"""<article data-flag="{label}">
     <header><b>{label.upper()}</b><strong>{delta/1000:+.3f}s</strong></header>
     <p>{escape(r['date'][:10])} &nbsp; R{r['number']:02} · {escape(r['patch'])} · {'Win' if r['win'] else 'Loss'}</p>
     <small>0s <em>20s</em></small>
     {lane(x, 'a')}{lane(y, 'b')}{extra if extension else ''}
-    <p>Loadout {r['gear'][0]:,} vs {r['gear'][1]:,} · First elimination {r['first_loss']/1000:.1f}s</p>
+    <p>Loadout {r['gear'][0]:,} vs {r['gear'][1]:,} · {loss}</p>
     <details><summary>Trace to GRID events</summary><pre>{escape(json.dumps(info,indent=2))}</pre></details>
     </article>"""
 

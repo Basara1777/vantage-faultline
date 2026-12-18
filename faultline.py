@@ -3,10 +3,11 @@ from collections import Counter, defaultdict
 from itertools import permutations
 from random import Random
 from statistics import median
+from grid import boundary
 
 
 def opening(r):
-    limit = min(20000, r["end"], r["first_loss"] if r["first_loss"] is not None else 20000)
+    limit = boundary(r)
     events = {}
     if not r["dirty"]:
         for c in sorted(r["casts"], key=lambda x: x["ms"]):
@@ -15,9 +16,13 @@ def opening(r):
     return events
 
 
+def identity(r):
+    return (r["team"], r["competition"], r["map"], tuple(r["lineup"]), tuple(r["roster"]),
+            tuple(sorted(tuple(pair) for pair in r["roles"])))
+
+
 def split(rounds, cut=4):
-    if len({(r["team"], r["competition"], r["map"], tuple(r["lineup"]), tuple(r["roster"]))
-            for r in rounds}) != 1:
+    if len({identity(r) for r in rounds}) != 1:
         raise ValueError("Mixed team, circuit, map, lineup or roster")
     groups = list(dict.fromkeys(r["series"] for r in rounds))
     if not 0 < cut < len(groups):
@@ -32,14 +37,20 @@ def split(rounds, cut=4):
 def observations(rounds, key):
     side, a, b = key
     rows = []
+    owners = {a:set(), b:set()}
+    agents = {a:set(), b:set()}
     for r in rounds:
         if r["side"] != side or r["dirty"]:
             continue
         casts = opening(r)
         x, y = casts.get(a), casts.get(b)
-        if x and y and x["agent"] == y["agent"]:
-            raise ValueError("Expected distinct agents")
+        for c in r["casts"]:
+            if c["ability"] in owners and 0 <= c["ms"] < boundary(r):
+                owners[c["ability"]].add(c["player_id"])
+                agents[c["ability"]].add(c["agent"])
         rows.append((r, x, y))
+    if a == b or owners[a] & owners[b] or agents[a] & agents[b]:
+        raise ValueError("Expected distinct players and agents across rounds")
     return rows
 
 
@@ -111,7 +122,7 @@ def classify(d, ref):
         return "unpaired"
     if d == 0:
         return "tie"
-    if m * d < 0:
+    if d < 0:
         return "reversed"
     if abs(d - m) > max(1000, 3 * 1.4826 * mad):
         return "outlier"

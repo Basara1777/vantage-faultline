@@ -7,12 +7,12 @@ from faultline import (baseline, blocks, classify, delay, expectation, hit, obse
 
 
 def cast(ms, ability, agent):
-    return dict(ms=ms, ability=ability, agent=agent)
+    return dict(ms=ms, ability=ability, agent=agent,player_id=agent)
 
 
 def fake(i=0):
     return dict(series=i, side="attack", start=i, end=60000, first_loss=None,
-                lineup=["a","b"], roster=["p","q"], team="t", competition="c", map="m",
+                lineup=["a","b"], roster=["p","q"], roles=[("p","a"),("q","b")], team="t", competition="c", map="m",
                 dirty=False, win=True, gear=[1, 2], casts=[cast(1000, "x", "a"), cast(2000, "y", "b")])
 
 
@@ -83,8 +83,7 @@ class Pilot(unittest.TestCase):
     @unittest.skipUnless(Path("local/cache.json").exists(), "licensed pilot absent")
     def test_real_reproduction(self):
         data = json.loads(Path("local/cache.json").read_text(encoding="utf8"))
-        with self.assertRaises(ValueError):
-            split(data["rounds"])
+        self.assertEqual(data.get("scope"), "GC-NA-v2")
         fit, hold = split([r for r in data["rounds"] if r["competition"] == "Game Changers NA"])
         self.assertEqual((len(fit), len(hold)), (84, 63))
         key = screen(fit)[0][2]
