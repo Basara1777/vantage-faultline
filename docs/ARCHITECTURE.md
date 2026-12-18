@@ -1,5 +1,7 @@
 # 原型结构与环境
 
+**Phase 1.5 更新。** 项目使用稳定 CPython 3.14.11，版本见 .python-version。原 3.15 预览版保留在系统中，未用于本轮验证。ingest.py 每系列一次流式解压，校验双队视角，timing.py 处理曝光、KM 与精确置换，constraints.py 处理时间网络，validate_v2.py 和 review_cases.py 输出本机复核材料。以 [V2 报告](VALIDATION_V2.md) 为准。以下为第一阶段历史记录。
+
 本机 Windows、北京时间，Git 2.54.0、Node 24.15.0、Python 3.15.0a7（显式路径，py 启动器未发现安装，python 命中商店别名）。标准库 compression.zstd 可用。建议交付前再在稳定版 3.14 测试。未依赖 Docker、LLM、云端数据库。
 
 | 模块 | 输入与产物 | 责任 |

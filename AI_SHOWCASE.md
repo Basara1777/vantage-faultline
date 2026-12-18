@@ -1,5 +1,15 @@
 # FAULTLINE · AI workflow evidence
 
+## Phase 1.5 update · 18 December 2026
+
+The owner approved a Hybrid feasibility study. The earlier Phase 1 account below remains historical. We fixed the definition of a tight timing window before scanning. Across 551 candidate edges, none met all original demonstration gates. We preserved that negative result. A second, explicitly exploratory calculation asks how late the first action can move while the teammate holds position in time. The two questions have different answers.
+
+- **18a96d4** froze the protocol and eleven failing synthetic tests. Stable CPython 3.14.11 reproduced eight assertion failures and three errors.
+- **99d0b50** fixed the regressions. In PyCharm Community 2025.2.6.5 we selected Python 3.14, opened a source-only copy and ran Verify order under the debugger. The initial launch reported a missing SDK. After configuration, execution stopped at faultline.py line 125 with d = −20 and m = −80. On resume, the result was reversed. The same breakpoint then caught the zero-elimination test via card. The test passed and the process exited with code 0. The inspected faultline.py matched the workspace file by SHA-256. A separate loopback check using the bundled PyDev debugger initially timed out on that second hit. A conditional breakpoint made the standalone check repeatable.
+- **a5ddfe0** added the timing network, three policies, exact exposure-controlled tests and historical lookups. Thirty-six tests passed with licensed inputs. A second replay reproduced the same aggregate input cache hash. Individual records, screenshots, debugging and test logs remain local.
+
+No new coach labels or human usability results are claimed. A formal evaluation of the exploratory timing margin requires new data.
+
 Internal working record · 18 December 2026 · Beijing time. This is a draft for owner review. No entry has been submitted.
 
 ## The decision that changed

@@ -1,6 +1,8 @@
 # FAULTLINE 工作约定
 
-限 VALORANT。第一阶段仅研究和可证伪原型，负责人审核后才能扩大开发。沟通和内部研究用中文，交给教练和评委的页面、报告与提交材料用英文。保留已有不相关文件，禁止顺手改动或提交。
+限 VALORANT。负责人已批准 Hybrid 方向的 Phase 1.5 核心引擎和验证，待审核 docs/VALIDATION_V2.md 后另行批准完整前端。使用稳定 Python 3.14。沟通和内部研究用中文，交给教练和评委的页面、报告与提交材料用英文。保留已有不相关文件，禁止顺手改动或提交。
+
+共享可质疑规则，分开记录对手假设和教练确认的己方规则。诊断仅检查非因果一致性。压力测试仅报告假设约束可行性和未知状态。禁止胜率风险排行。01/03–06 的双人盲标与教练对照留待后期并行。
 
 - 每轮先核对 [官方许可](https://github.com/cloud9esports/stl-hackathon-2026-grid-starter/blob/main/LICENSE.md) 和 [官方数据约定](https://github.com/cloud9esports/stl-hackathon-2026-grid-starter/blob/main/AGENTS.md)。仅限注册合资格参赛者赛期内使用。原始目录在项目外，缓存、报告、截图及证据只进 local/。不得向第三方发送受限材料。赛后停止使用。
 - 禁止全量暂存。逐个列文件，提交前检查 git diff --cached --name-only 和实际差异，拒绝事件、索引、可还原摘录及密钥。发现误提交立刻停止发布并通报。不得擅自发布、向主办方发送消息或上传 Gemini。
