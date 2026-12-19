@@ -1,5 +1,25 @@
 # FAULTLINE · AI workflow evidence
 
+## The question that changed the product
+
+Our initial question was whether we could identify a fragile opening from event data. Zero pairs passed the original screen. The owner kept that result and approved a narrower question. Given a timing rule, which responses still fit, and which rounds should a coach inspect? The [offline demo](web/index.html) lets a reviewer test this question without access to licensed matches.
+
+## Phase 2B · From solver output to coach review
+
+On 19 December 2026 the owner requested a single-screen workspace and a strict offline boundary. Codex added invented damage and loss markers, built the static interface and checked the frozen schema and engine against both the synthetic and local exports. We kept the tested engine source intact. The browser recalculates proposed schedules but preserves the original statistical tests. Playwright checked that editing a scenario left both the curves and the test table unchanged.
+
+A layout review found that mobile readers had to scroll past the controls to reach the answer. The timing network and recovery now appear first on small screens. A precise millisecond input supplements each slider. At the three-step boundary, a 3,000 ms budget fails and 3,001 ms works.
+
+### PyCharm GUI evidence
+
+In PyCharm Community 2025.2.6.5, Codex opened an isolated source-only copy in the graphical editor and ran `phase2b_suite.py` through the IDE. This local driver checked the synthetic schema and ran unittest discovery. The first command-line rehearsal hit an output encoding error on a typographic bullet. Plain ASCII separators fixed it. The IDE run discovered 56 tests, passed 55, skipped the licensed pilot as intended and exited with code 0. A separate run in the authorized workspace passed all 56. This complements the earlier automated debugger session.
+
+The unmodified IDE screenshot stays in the owner's local evidence folder at `local/pycharm-phase2b.jpg`. Its SHA-256 is `958e7708154bdfa16c603f01bba662706bc29f2ba80e51afc5fdbe76065e862e`. The local evidence edition of this document includes the image. The public source tree excludes local captures.
+
+### Repeat the browser checks
+
+Run [check_workbench.cjs](check_workbench.cjs) following the [README](README.md). The suite exercises the four policies, budget boundary, changing nearest rounds, heatmap invariance, notes, JSON export, malformed input rejection and a loopback static preview. A clipboard substitute verifies the locator without changing the user's clipboard. The optional licensed pass loads the file offline. No test measures tactical accuracy or coach productivity.
+
 ## Phase 2A · A challenge to the follow policy
 
 The owner approved Phase 2 after a Gemini review and a Codex cross-check. We kept the original zero-result screen. In the reviewer's synthetic three-action case the middle action moved by 1,000 ms. Preserving the interval missed the deadline. Moving the last action by just 301 ms satisfied the rule. This distinction became a separate policy and regression test.
@@ -18,7 +38,7 @@ The owner approved a Hybrid feasibility study. The earlier Phase 1 account below
 
 No new coach labels or human usability results are claimed. A formal evaluation of the exploratory timing margin requires new data.
 
-Internal working record · 18 December 2026 · Beijing time. This is a draft for owner review. No entry has been submitted.
+The remaining sections record the earlier research phase.
 
 ## The decision that changed
 
@@ -26,9 +46,9 @@ We started with tactical failure diagnosis. The consequential error was a team-n
 
 ## Actual division of work
 
-Three Codex research agents worked independently on competition rules, competing products and coaching practice. Their outputs are the three research documents in docs. The coordinating Codex session acquired the licensed files locally, wrote the parser, implemented the grouped permutation checks and built offline review pages. A separate Node implementation re-read the same event feeds to check the Python extraction. This is an independent code path, not an independent data source.
+Three Codex research agents worked independently on competition rules, competing products and coaching practice. Their outputs are the three research documents in docs. The coordinating Codex session acquired the licensed files locally, wrote the parser, implemented the grouped permutation checks and built offline review pages. A separate Node implementation re-read the same event feeds to check the Python extraction. Both code paths use the same source.
 
-The owner confirmed participant eligibility and authorized local processing, narrowed the work to VALORANT, supplied five audit questions attributed to Gemini and requested broader VCT coverage. There has been no signed tactical review, coach trial or independent Gemini verdict. No data bundle was sent to Gemini.
+The owner confirmed participant eligibility and authorized local processing, narrowed the work to VALORANT, supplied five audit questions attributed to Gemini and requested broader VCT coverage. At that stage, human tactical labels were still pending. Later the owner supplied a Gemini review of the Phase 1.5 source package. Gemini did not independently replay the licensed matches.
 
 ## JetBrains work
 
@@ -42,6 +62,6 @@ The four local report folders are review, review2, review3 and review4 under the
 
 ## Reproducibility
 
-Local commit **be29c57** contains the pilot source and tests. Eleven Python tests passed with data present. Node checked 454 rounds and 6,854 team casts. Edge tested two pages at 390 and 1280 pixels. One holdout showed four short pairs against 3.83 expected after conditioning on both casts. We retained the counterexample and dropped the stronger tactical claim.
+Local commit **be29c57** contains the pilot source and tests. Eleven Python tests passed with data present. The original Node pass covered 454 rounds and 6,854 team casts before cohort correction. The corrected two-pilot replay covered 374 rounds and 5,863 casts. Edge tested two pages at 390 and 1280 pixels. One holdout showed four short pairs against 3.83 expected after conditioning on both casts. We retained the counterexample and dropped the stronger tactical claim.
 
-See README.md for commands and docs/VALIDATION.md for denominators. No estimated time savings, award eligibility determination or causal claims. Before publication, record owner decisions, resolve rights, capture a clean synthetic demo, and translate any additional materials intended for judges.
+See [README](README.md) for current commands and [Validation V2](docs/VALIDATION_V2.md) for corrected denominators. The repository contains no licensed event files. No external submission or award is claimed.

@@ -100,13 +100,19 @@ def synthetic():
                     total_budget_ms=3200 if n==3 else None)
         rows = []
         for i,ts in enumerate(times):
+            # Only invented contact events, keyed by scenario and one-based round.
+            damage = {("Signal / Cascade",1):2450, ("Signal / Cascade",3):3550,
+                      ("Drift / Terrace",5):2000}.get((name,i+1))
+            loss = 16000 if (name,i+1)==("Drift / Terrace",3) else None
             casts = [dict(id=f"{i}-{j}",ability=skill,ms=t,player_id="pq"[j%2],
                           quality="ok",position=dict(x=400*i+1200*j,y=300*(i%3)-600*j))
                      for j,(skill,t) in enumerate(zip(rule.skills,ts)) if t is not None]
             rows.append(dict(team="sample",competition="demo",map="field",lineup=["u","v"],
                              roles=[("p","u"),("q","v")],roster=["p","q"],series="s",side="attacker",
                              patch="demo",number=i+1,game="g",session=1,end=30000,dirty=False,
-                             first_loss=16000 if ts[0]==14000 else None, casts=casts))
+                             first_loss=loss, casts=casts,
+                             damage=[dict(id=f"d{i}",ms=damage)] if damage else [],
+                             deaths=[dict(id=f"l{i}",ms=loss)] if loss else []))
         z = trials(rows,("attacker","scan","veil"))
         data = dict(evidence=retrieve(rule,z),stats=counts(z),exposure=exact(z),
                     conditional=exact(z,True),curve=curves(z),controls=rotate(z))

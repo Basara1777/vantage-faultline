@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<meta name="theme-color" content="#101317">
+<meta name="description" content="An offline VALORANT timing workspace for coaches. Stress-test a rule and compare paired openings.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c1f76b' d='M0 4h30l-5 7H11l-4 6h13L3 31l5-10H0L7 10z'/%3E%3C/svg%3E">
+<title>FAULTLINE — VANTAGE / Timing workspace</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<a href="#view" class="skip">Skip to analysis</a>
+<header><div class="wrap row top">
+<div class="brand"><svg viewBox="0 0 38 36" aria-hidden="true"><path d="M1 3h36l-6 8H13l-3.5 5H24L5 34l5-11H0l9-13Z" fill="currentColor"/><path d="M26 16h5l-15 14Z" fill="currentColor"/></svg><span>FAULTLINE<small>VANTAGE</small></span></div>
+<nav aria-label="Analysis views">
+<button data-tab="stress" aria-pressed="true"><i data-icon="network"></i>Stress Test</button>
+<button data-tab="heat" aria-pressed="false"><i data-icon="grid"></i>Heatmap Illusion</button>
+<button data-tab="evidence" aria-pressed="false"><i data-icon="chart"></i>Follow-Up<span class="wide"> Evidence</span></button>
+</nav>
+<div class="actions row">
+<input type="file" accept=".json,application/json" id="file" hidden>
+<button id="load" class="btn" title="Load Local Snapshot (.json)" aria-label="Load Local Snapshot (.json)"><i data-icon="folder"></i>Load<span class="wide"> Local Snapshot</span></button>
+<button id="notes" class="btn" title="Coach reviews" aria-label="Coach reviews"><i data-icon="notes"></i><span id="noteCount">0</span></button>
+<button id="help" aria-label="Guide" title="Guide"><i data-icon="help"></i></button>
+</div></div></header>
+<main class="wrap" data-enter>
+<div class="heading">
+<div class="identity">
+<div class="badges row"><span id="source"></span><span class="tag">Exploratory</span><span id="mode"></span></div>
+<h1><button id="choose" aria-haspopup="dialog"><span id="caseName">Loading cases</span><i data-icon="down"></i></button></h1>
+<div class="muted" id="scope"></div>
+<div class="row" id="quick"></div>
+</div>
+<div id="metrics"></div>
+</div>
+<div id="notice" role="alert" hidden></div>
+<section id="view" tabindex="-1" aria-label="Analysis"></section>
+<footer class="row"><span><i data-icon="lock"></i>Offline workspace &nbsp; / &nbsp; Contract 2.0.0</span><span id="status"></span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="row cap"><h2 id="modalTitle"></h2><button id="close" aria-label="Close"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="pinned" class="badges row" hidden></div>
+<noscript>JavaScript is required to run this offline analysis.</noscript>
+<script type="module">/* MODULE */</script>
+</body></html>
