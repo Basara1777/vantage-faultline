@@ -1,5 +1,13 @@
 # FAULTLINE · AI workflow evidence
 
+## Phase 2A · A challenge to the follow policy
+
+The owner approved Phase 2 after a Gemini review and a Codex cross-check. We kept the original zero-result screen. In the reviewer's synthetic three-action case the middle action moved by 1,000 ms. Preserving the interval missed the deadline. Moving the last action by just 301 ms satisfied the rule. This distinction became a separate policy and regression test.
+
+Commit 766450b captured 15 failing tests, including tests for new features. Commit 6ffce03 implemented the timing policies and the offline contract. The first automated PyCharm debugger run suspended correctly but timed out after resume. We moved the conditional stop to the return statement and removed the breakpoint before continuing. The bundled PyDev debugger then showed min_shift, 1000 and 301 and the test finished successfully. This was an automated loopback session. The earlier interactive IDE evidence belongs to Phase 1.5.
+
+We compared the Python temporal network with a separate JavaScript interval implementation on 1,152 synthetic scenarios in Node and offline Edge. All matched. The owner has yet to assess the new workflow with coaches. No human accuracy or time savings are claimed.
+
 ## Phase 1.5 update · 18 December 2026
 
 The owner approved a Hybrid feasibility study. The earlier Phase 1 account below remains historical. We fixed the definition of a tight timing window before scanning. Across 551 candidate edges, none met all original demonstration gates. We preserved that negative result. A second, explicitly exploratory calculation asks how late the first action can move while the teammate holds position in time. The two questions have different answers.
