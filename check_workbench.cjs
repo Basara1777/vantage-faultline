@@ -51,6 +51,21 @@ async function run(browser,width,url,full) {
   assert.equal(await txt("#caseName"),"Signal / Cascade")
   assert.equal(await txt("#slack0"),"301 ms")
   assert.equal(await el("#metrics div").count(),6)
+  assert.equal(await txt("#mode"),"")
+  assert.equal(await txt("#freeze"),"Frozen snapshot (+1,000 ms stress) · 5 s test window")
+  assert.equal(await txt('[data-delay="1000"]'),"+1,000 ms")
+  if(width<=600)assert.ok(await el(".contacts h3").isVisible())
+  const left=".round:first-child "
+  const axis=()=>el(left+".axis span").allTextContents()
+  const position=async (selector,expected)=>{
+    const actual=await el(left+selector).evaluate(n=>parseFloat(n.style.left))
+    assert.ok(Math.abs(actual-expected)<.001,selector+" position at "+width)
+  }
+  assert.deepEqual(await axis(),["0s","1.5s","3s","4.5s","6s"])
+  assert.match(await txt(left+".legend"),/Axis zoomed to 6s of 20s opening/)
+  await position(".contact",100*2450/6000)
+  await position(".track:last-child .orig",100*3700/6000)
+  await position(".track:last-child .proposed",100*4001/6000)
   assert.ok((await txt("#pair")).includes("Damage"))
   await take("stress")
   if(!full){await page.close();return}
@@ -58,6 +73,11 @@ async function run(browser,width,url,full) {
   await verdict("feasible")
   await click('[data-copy="0"]')
   assert.match(await page.evaluate(()=>window.copiedPointer),/Signal \/ Cascade.*Round 01.*Freeze \+1.000s/)
+  const toast=await el("#toast").boundingBox()
+  assert.ok(toast && toast.y===76 && Math.abs(toast.x+toast.width-width+20)<1)
+  await tab("evidence")
+  assert.ok(await el("#toast").isHidden())
+  await tab("stress")
   assert.equal(await el("#other").inputValue(),"1")
   await mode("fixed")
   await verdict("conflict")
@@ -66,6 +86,7 @@ async function run(browser,width,url,full) {
   assert.equal(await txt("#mode"),"WHAT-IF MODE")
   await mode("rigid_follow")
   await verdict("conflict")
+  assert.deepEqual(await axis(),["0s","2s","4s","6s","8s"])
   await mode("relaxed")
   await verdict("feasible")
   await mode("min_shift")
@@ -122,16 +143,22 @@ async function run(browser,width,url,full) {
   assert.equal(await el(".pairMarks .green").count(),5)
   await click("#shifted")
   assert.equal(await el(".pairMarks .green").count(),0)
+  assert.equal(await txt("#rotation .amber"),"0/10")
   assert.deepEqual(await el(".map").evaluateAll(ns=>ns.map(n=>n.innerHTML)),before)
   await take("heat")
   await click("#observed")
   await tab("evidence")
-  assert.match(await txt(".tests"),/3628800/)
+  assert.match(await txt(".tests"),/3,628,800/)
+  assert.match(await txt(".intro"),/0 censored — both curves match\./)
+  if(width===1280)assert.equal(await el(".data.head span:first-child").evaluate(n=>getComputedStyle(n).textAlign),"left")
   await take("evidence")
   await choose(2)
+  assert.doesNotMatch(await txt(".intro"),/both curves match/)
   await tab("stress")
   await el("#base").selectOption("2")
   assert.match(await txt("#pair"),/Loss/)
+  assert.deepEqual(await axis(),["0s","4.5s","9s","13.5s","18s"])
+  await position(".stop",100*16000/18000)
   await noOverflow()
   const upload=async data=>el("#file").setInputFiles({name:"case.json",mimeType:"application/json",buffer:Buffer.from(data)})
   for(const mutate of [null,x=>x.version="2.1",x=>x.source="unknown",x=>x.source="licensed_local",
@@ -155,6 +182,12 @@ async function run(browser,width,url,full) {
     await el("#file").setInputFiles(snapshot)
     await page.waitForFunction(()=>document.querySelector("#source").textContent==="LOCAL LICENSED",null,{timeout:25000})
     const data=JSON.parse(fs.readFileSync(snapshot))
+    const partial=data.cases.findIndex(({statistics:s})=>!s.censored && s.triggers>s.full)
+    if(partial>=0){
+      await choose(partial)
+      await tab("evidence")
+      assert.doesNotMatch(await txt(".intro"),/both curves match/)
+    }
     for(const [team,skill] of [["Cloud9","haunt"],["WOLVES","cyber-cage"],["Sentinels","stealth-drone"]]){
       const i=data.cases.findIndex(c=>c.label.includes(team)&&c.rule.skills[0]===skill&&
         (team==="Sentinels"?c.phase==="later":c.rule.skills[1]===(team==="Cloud9"?"arc-rose":"dark-cover")))
@@ -175,7 +208,7 @@ async function main(){
     const url=pathToFileURL(path.join(web,"index.html")).href
     for(const width of [1280,390,320,768,820,1024,1440])await run(browser,width,url,[1280,390].includes(width))
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
-    await run(browser,1280,"http://127.0.0.1:"+server.address().port+"/demo/",true)
+    for(const width of [1280,390])await run(browser,width,"http://127.0.0.1:"+server.address().port+"/demo/",true)
     assert.deepEqual(failures,[])
     console.log("No page errors, console errors, extra requests or horizontal overflow. Licensed check:",local)
   }finally{server.close();await browser.close()}

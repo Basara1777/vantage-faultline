@@ -131,12 +131,13 @@ function syncMode() {
   document.body.classList.toggle('edited',editing)
   $('pinned').innerHTML='<span class="tag">'+dataTag()+'</span><span class="tag">EXPLORATORY</span>'+(editing?'<span class="tag amber">WHAT-IF MODE</span>':'')
   if($('reset'))$('reset').disabled=!editing
-  if($('freeze'))$('freeze').textContent=editing?'WHAT-IF MODE · Original p/q, curves and rotation frozen':'Frozen snapshot · 5 s follow-up test'
+  if($('freeze'))$('freeze').textContent=editing?'WHAT-IF MODE · Original p/q, curves and rotation frozen':`Frozen snapshot (+${ms(doc.shift_ms)} stress) · 5 s test window`
 }
 new IntersectionObserver(([entry])=>{
   $('pinned').hidden=entry.isIntersecting||entry.boundingClientRect.bottom>0
 }).observe(document.querySelector('.identity .badges'))
 function render() {
+  $('toast').hidden=true
   const c=current(), s=c.statistics
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab))
   $('source').textContent=dataTag()
@@ -166,7 +167,7 @@ function stressView() {
     <div class="row cap"><h2>${icon('tune')}Stress controls</h2><button id="reset" aria-label="Reset to Frozen Snapshot" title="Reset to Frozen Snapshot">${icon('reset')}Reset</button></div>
     <div class="group">
     ${range("delay","Delay "+names().at(-2),0,2000,delta)}
-    <div class="presets">${[500,750,1000].map(t=>`<button data-delay="${t}">+${t} ms</button>`).join('')}</div>
+    <div class="presets">${[500,750,1000].map(t=>`<button data-delay="${t}">+${num(t)} ms</button>`).join('')}</div>
     ${range("deadline","Independent deadline",1,Math.max(rule.deadline,20000),rule.deadline)}
     ${chain?range("budget","Total budget",0,Math.max(20000,rule.total_budget_ms??0),rule.total_budget_ms??rule.deadline):''}
     <button class="row inline" id="windows">${icon('time')}Edit timing windows ${icon('next')}</button>
@@ -321,18 +322,23 @@ function tags(r) {
   for(const k of Object.keys(labelContact))if(r.contact_ms[k].length)labels.push(labelContact[k])
   return labels
 }
-function timeline(r,o) {
-  const point=(x,cls,title)=>x==null?'':`<i class="${cls}" style="left:${Math.min(100,x/200)}%" title="${title} · ${ms(x)}"></i>`
+function timeline(r,o,legend) {
+  const times=[...r.times_ms,...(o?.proposed_ms??[]),...Object.values(r.contact_ms).flat()]
+  const maxT=times.reduce((max,t)=>Number.isFinite(t)?Math.max(max,t):max,0)
+  const span=Math.min(20000,Math.max(6000,Math.ceil((maxT+1500)/2000)*2000))
+  const pct=x=>Math.min(100,100*x/span)
+  const point=(x,cls,title)=>x==null?'':`<i class="${cls}" style="left:${pct(x)}%" title="${title} · ${ms(x)}"></i>`
   const contact=Object.entries(r.contact_ms).map(([k,values])=>values.map(x=>point(x,'contact',labelContact[k])).join('')).join('')
-  return `<div class="timeline"><div class="tracks"><div class="axis">${[0,5,10,15,20].map(x=>`<span>${x}s</span>`).join('')}</div>
-    ${r.limit_ms<20000?`<div class="stop" style="left:${r.limit_ms/200}%" title="Observation limit · ${ms(r.limit_ms)}"></div>`:''}
+  return `<div class="timeline"><div class="tracks"><div class="axis">${[0,1,2,3,4].map(i=>`<span style="left:${25*i}%">${span*i/4000}s</span>`).join('')}</div>
+    ${r.limit_ms<span?`<div class="stop" style="left:${pct(r.limit_ms)}%" title="Observation limit · ${ms(r.limit_ms)}"></div>`:''}
     ${contact}
     ${r.times_ms.map((x,i)=>{
       const y=o?.proposed_ms[i]
       return `<div class="track"><b title="${names()[i]}">${names()[i]}</b>
-        ${point(x,'orig','Observed')}${y!=null&&x!=null&&y!==x?`<u style="left:${x/200}%;width:${(Math.min(y,20000)-x)/200}%"></u>${point(y,'proposed','Proposed')}`:''}
+        ${point(x,'orig','Observed')}${y!=null&&x!=null&&y!==x?`<u style="left:${pct(x)}%;width:${pct(y)-pct(x)}%"></u>${point(y,'proposed','Proposed')}`:''}
         <span>${secs(x)}</span></div>`
-    }).join('')}</div></div>`
+    }).join('')}</div></div>
+    <div class="row legend">${legend}${span<20000?`<div class="zoom">Axis zoomed to ${span/1000}s of 20s opening</div>`:''}</div>`
 }
 function refText(i) {
   const c=current(),r=c.rounds[i]
@@ -383,6 +389,8 @@ function roundCard(i,items,o,right=false,close=false) {
   if(!r)return '<div class="panel empty">No other observed trigger for comparison.</div>'
   const flags=tags(r)
   const contacts=Object.entries(r.contact_ms).flatMap(([kind,v])=>v.map(t=>labelContact[kind]+' '+secs(t)))
+  const legend=(right?'':'<span class="blue">●</span>Observed <span class="green">◆</span>Proposed')+
+    (contacts.length?`<span class="amber">✦</span>${esc(contacts.join(' · '))}`:'')
   return `<article class="panel round">
    <div class="row cap"><div class="row"><span class="dot ${right?'green':'blue'}"></span>${!right?'Baseline':close?'Near match':'Comparison'}</div>
    <select aria-label="${right?'Comparison':'Baseline'} round" id="${right?'other':'base'}">${options(items,i)}</select>
@@ -390,9 +398,7 @@ function roundCard(i,items,o,right=false,close=false) {
    <div class="roundbody">
    <div class="row flags">Patch ${esc(r.patch)} ${flags.map(v=>`<span class="tag" title="${esc(contacts.join(' · '))}">${v.includes('amage')?icon('damage'):''}${v}</span>`).join('')}
      <span class="gap">Δ ${gaps(r.times_ms).map(ms).join(' / ')}</span></div>
-   ${timeline(r,o)}
-   <div class="row legend">${right?'':`<span class="blue">●</span>Observed <span class="green">◆</span>Proposed`}
-   ${contacts.length?`<span class="amber">✦</span>${esc(contacts.join(' · '))}`:''}</div>
+   ${timeline(r,o,legend)}
    <div class="origin">Origin Zone <b>${r.origins.map(v=>v?'['+v.join(', ')+']':'—').join(' / ')}</b></div>
    </div></article>`
 }
@@ -448,7 +454,7 @@ function heatView() {
   $('view').innerHTML=`${frozen()}<div class="row intro"><div><h2>Heatmap Illusion</h2><p>Cast Origin Only — Not Landing Point</p></div>
     <div class="switch"><button id="observed" aria-pressed="${!shifted}">Observed Pairing</button><button id="shifted" aria-pressed="${shifted}">Within-Series Shifted Control</button></div></div>
     <div class="pair">${plot(0)}${plot(1)}</div>
-    <section class="panel heatSummary"><div><small>5 s paired hits</small><div id="rotation"><strong class="${!shifted?'green':''}">${control.before}/${control.n}</strong> → <strong class="${shifted?'green':''}">${control.after}/${control.n}</strong></div></div>
+    <section class="panel heatSummary"><div><small>5 s paired hits</small><div id="rotation"><strong class="${!shifted?(control.before?'green':'amber'):''}">${control.before}/${control.n}</strong> → <strong class="${shifted?(control.after?'green':'amber'):''}">${control.after}/${control.n}</strong></div></div>
     <div><h3>${control.n?'Both cast maps stay identical':'No eligible rotation sample'}</h3>
     <p>Only the second player’s cast stream moves to a different pairing within each series. The control retains each player’s time and origin distribution.</p>
     <div class="pairMarks">${pairs.map(({r,b})=>`<span title="${rnd(r)} · ${paired(r,b)?'Paired':'Unpaired'}" class="${paired(r,b)?'green':''}">${pad(r.round)}</span>`).join('')}</div>
@@ -473,13 +479,18 @@ function curvePlot(curve,index) {
 }
 function evidenceView() {
   const s=current().statistics
-  $('view').innerHTML=`${frozen()}<div class="intro"><h2>Follow-Up Survival</h2><p>Cumulative follow-up for ${names().slice(0,2).join(' → ')}. Early eliminations can affect observation. Compare both estimates.</p></div>
+  // Early follow-ups can be observed before a truncated window, even with zero censored triggers.
+  const note=s.censored?'Early eliminations can affect observation. Compare both estimates.':
+    !s.triggers?'No eligible triggers.':same(s.curves.km,s.curves.complete_only)?
+    '0 censored — both curves match.':'0 censored — early follow-ups in incomplete windows enter KM only.'
+  $('view').innerHTML=`${frozen()}<div class="intro"><h2>Follow-Up Survival</h2><p>Cumulative follow-up for ${names().slice(0,2).join(' → ')}. ${note}</p></div>
     <div class="pair">${curvePlot(s.curves.km,0)}${curvePlot(s.curves.complete_only,1)}</div>
     <article class="panel tests"><h2>Exact randomization</h2>
     <div class="data head">${['Test','Observed','Expected','p','q','Assignments'].map(v=>`<span>${v}</span>`).join('')}</div>
     ${['exposure','conditional'].map(k=>{
       const t=s[k]
-      return `<div class="data"><b>${cap(k)} · n=${t.n}</b>${[t.observed,t.expected===null?'—':Number(t.expected.toFixed(4)),prob(t.p),prob(t.q),t.assignments??'Not computed'].map((v,j)=>`<span data-label="${['Observed','Expected','p','q','Assignments'][j]}">${v}</span>`).join('')}</div>`
+      const assignments=t.assignments?.replace(/\B(?=(\d{3})+(?!\d))/g,',')??'Not computed'
+      return `<div class="data"><b>${cap(k)} · n=${t.n}</b>${[t.observed,t.expected===null?'—':Number(t.expected.toFixed(4)),prob(t.p),prob(t.q),assignments].map((v,j)=>`<span data-label="${['Observed','Expected','p','q','Assignments'][j]}">${v}</span>`).join('')}</div>`
     }).join('')}
     <p>Exposure uses all eligible donor rounds. Conditional uses full triggers with a second cast. ${s.family_size?'BH adjustment across '+s.family_size+' candidates per test family.':'No BH family for this case. q is unavailable.'} ${s.conditional.method==='not_computed'||s.exposure.method==='not_computed'?'Tests with more than 16 donors per block are withheld.':''}</p></article>`
 }

@@ -151,7 +151,7 @@ input[type=range]::-moz-range-thumb{border:none;background:var(--lime);width:14p
 .timeline{padding:0 55px 0 58px;margin:25px 0 8px}
 .tracks{position:relative;background:repeating-linear-gradient(90deg,#3a4049 0 1px,transparent 1px 25%);border-right:1px solid #3a4049}
 .axis{position:absolute;top:-17px;display:flex;justify-content:space-between;width:100%;font:10px var(--mono);color:var(--muted)}
-.axis span{width:0;text-indent:-7px;white-space:nowrap}
+.axis span{transform:translateX(-50%);white-space:nowrap;position:absolute}
 .track{position:relative;height:21px;display:flex;align-items:center}
 .track:before{content:"";width:100%;height:2px;background:#3b444f}
 .track b,.track span{position:absolute;font-size:11px;font-weight:500}
@@ -165,6 +165,7 @@ input[type=range]::-moz-range-thumb{border:none;background:var(--lime);width:14p
 .stop{position:absolute;inset:0 0 0 auto;background:repeating-linear-gradient(-45deg,#3a4148aa 0 2px,transparent 2px 6px);border-left:1px dashed #a5b1b8}
 .legend{margin-bottom:4px;min-height:16px}
 .legend span:not(:first-child){margin-left:5px}
+.legend .zoom{flex-basis:100%}
 .origin b{font:11px var(--mono);color:#ced6df;margin-left:5px}
 .reviewBar{grid-column:1/-1;font-size:12px;color:var(--muted);padding:0 1px}
 .reviewBar span{display:flex;align-items:center;gap:6px}
@@ -190,9 +191,10 @@ footer .icon{width:13px}
 .data{display:grid;grid-template-columns:1.3fr repeat(4,1fr) 1.5fr;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font:14px var(--mono)}
 .data span{text-align:right;overflow-wrap:anywhere}
 .data.head{font:12px "Segoe UI",sans-serif;color:var(--muted)}
+.data.head span:first-child{text-align:left}
 .tests p{margin-top:14px}
 #notice,.empty{padding:16px;background:#2d2620;border:1px solid #615338;margin:10px 0;border-radius:6px}
-#toast{position:fixed;z-index:5;bottom:16px;left:50%;transform:translateX(-50%);background:#e3f6c7;color:#0c1710;padding:12px 18px;border-radius:6px;font-weight:600;box-shadow:0 6px 36px #0007;max-width:95vw}
+#toast{position:fixed;z-index:5;top:76px;right:20px;left:auto;transform:none;pointer-events:none;background:#e3f6c7;color:#0c1710;padding:12px 18px;border-radius:6px;font-weight:600;box-shadow:0 6px 36px #0007;max-width:calc(100vw - 40px)}
 dialog{padding:0;border-radius:12px;max-width:min(530px,96vw);width:100%;background:var(--surface);color:var(--text);border:1px solid #3a414b}
 dialog::backdrop{background:#03060abb;backdrop-filter:blur(3px)}
 #content{padding:20px}
@@ -228,11 +230,14 @@ dialog::backdrop{background:#03060abb;backdrop-filter:blur(3px)}
  .heading{grid-template-columns:1fr;gap:12px;margin:16px 0}
  .workspace{display:flex;flex-direction:column}.controls{display:grid;grid-template-columns:1fr 1fr}
  .controls>.cap,.contacts{grid-column:1/-1}.policies{border-left:1px solid var(--line)}
- .contacts{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}.contacts h3{display:none}
+ .contacts{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
  .contacts #counts{grid-row:1/3}.tally{margin:0}.warning{margin:0}
  #metrics{padding:10px 0}.top{gap:20px}nav button{font-size:13px}
  .brand{font-size:17px}.brand svg{width:32px}.actions{gap:5px}
  nav{gap:14px}.actions .btn{padding:7px}.muted{font-size:11px}
+}
+@media(min-width:601px) and (max-width:980px){
+ .contacts h3{display:none}
 }
 @media(max-width:780px){
  .top{flex-wrap:wrap;height:auto;gap:0;padding-top:9px}
@@ -260,7 +265,7 @@ dialog::backdrop{background:#03060abb;backdrop-filter:blur(3px)}
  .group{padding:12px 13px}.policies{border-left:0;display:grid;grid-template-columns:1fr 1fr}
  .policies h3{grid-column:1/-1}.policies button{display:grid;justify-content:start;grid-template-columns:auto 1fr;gap:3px 7px;padding:7px;text-align:left;background:#1b2028;min-height:54px}
  .policies button span{grid-column:2;margin:0}.policies button .icon{width:15px}
- .range label{font-size:13px}.presets button{height:36px}.contacts{display:block}.contacts h3{display:none}
+ .range label{font-size:13px}.presets button{height:36px}.contacts{display:block}
  .tally div{text-align:center}.warning{margin-top:5px}.tally{margin-bottom:3px}
  #freeze{display:block;margin-top:4px}
  .meta{gap:6px}.meta #networkRound{font-size:10px}#verdict{font-size:10px;padding:4px;gap:3px}
