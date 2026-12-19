@@ -27,6 +27,6 @@ if __name__ == "__main__":
     for name, cut in (("cache", 4), ("replication", 6)):
         data = json.loads(Path("local", name + ".json").read_text(encoding="utf8"))
         rows = [r for r in data["rounds"] if name != "cache" or r["competition"] == "Game Changers NA"]
-        train, test = split(rows, cut)
+        train, test = split(rows, cut, allow_patch_transfer=True)
         key = screen(train)[0][2]
         print(name, [contrast(observations(group, key)) for group in (train, test)])

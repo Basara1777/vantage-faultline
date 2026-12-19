@@ -18,7 +18,11 @@ foreach ($name in 'LICENSE.md','AGENTS.md','README.md','val/series.csv','meta/ga
 $games=Import-Csv "$base\meta\games.csv" | Where-Object { $_.title -eq 'val' -and $_.session_valid -eq 'True' -and $_.finished -eq 'True' -and $_.map -eq 'lotus' -and 'Cloud9 GC' -in @($_.team1_name,$_.team2_name) }
 $ids=Import-Csv "$base\meta\rosters.csv" | Where-Object { $_.title -eq 'val' -and $_.game_id -in $games.game_id -and $_.team_name -eq 'Cloud9 GC' -and $_.participation_status -eq 'active' } | Group-Object game_id | Where-Object { ($_.Group.character_name | Sort-Object) -join '/' -eq 'fade/neon/omen/viper/vyse' } | ForEach-Object { $_.Group[0].series_id }
 $index=Import-Csv "$base\val\series.csv"
-$series=$index | Where-Object { ($_.series_id -in $ids -and $_.event -match '^Game Changers NA ') -or $_.event -match '^VCT Americas |Masters Toronto' } | Sort-Object scheduled_start
+$series=$index | Where-Object {
+    $circuit = ($_.event -split ' - ',2)[0]
+    ($_.series_id -in $ids -and $circuit -ceq 'Game Changers NA') -or
+    $circuit -ceq 'VCT Americas' -or $_.event -ceq 'VALORANT Masters - Masters Toronto'
+} | Sort-Object scheduled_start
 Write-Output "Selected series $($series.Count)"
 foreach ($row in $series) {
     if ($row.series_id -notmatch '^\d+$' -or $row.file -ne "val/events_$($row.series_id)_grid.jsonl.zst" -or $row.ability_supplement -ne "val-ability-supplements/$($row.series_id).jsonl.zst") {throw 'Invalid index paths'}

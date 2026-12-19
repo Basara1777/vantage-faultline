@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from grid import index, one_game, read_feed
-from international import select
+from international import select, event_matches
 
 EVENTS = {"round-ended-freezetime", "team-won-round", "grid-started-feed",
           "player-used-ability", "player-damaged-player", "player-killed-player",
@@ -55,12 +55,18 @@ def main(root):
     all_rows = []
     report = {}
     for event in ["VCT Americas", "Masters Toronto"]:
-        series = [s for s in index(root,"val/series.csv") if event in s["event"]]
+        series = [s for s in index(root,"val/series.csv") if event_matches(s["event"], event)]
         if not all((root/s[k]).is_file() for s in series for k in ("file","ability_supplement")):
             raise ValueError("Missing files. Run fetch.ps1 first.")
         jobs = defaultdict(list)
         for job in select(root,event):
             jobs[job[1]["series_id"]].append(job)
+        # Invalid sessions still get a full decompression / syntax check, never a score.
+        for s in series:
+            if s["series_id"] not in jobs:
+                for field in ("file", "ability_supplement"):
+                    for _ in read_feed(root / s[field]):
+                        pass
         failures = Counter()
         rows = []
         with ProcessPoolExecutor(max_workers=6) as pool:

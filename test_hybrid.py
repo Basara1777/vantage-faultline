@@ -72,7 +72,7 @@ class Timing(unittest.TestCase):
 
 
 class Network(unittest.TestCase):
-    rule=Rule("Analyst scenario",("x","y","z"),((1,5000),(1,5000)),5500)
+    rule=Rule("Analyst scenario",("x","y","z"),((1,5000),(1,5000)),5500,version="1.5")
 
     def test_policy(self):
         self.assertEqual([verdict(self.rule,[1000,3000,3700],m,1000)["status"]

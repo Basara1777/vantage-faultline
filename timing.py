@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from math import floor
 from grid import boundary
+from faultline import guard
 
 WINDOW = 5000
 
@@ -29,7 +30,10 @@ def nearest(a, followers):
 
 
 def trials(rounds, key):
+    guard(rounds)
     side, first, second = key
+    if first == second:
+        raise ValueError("Distinct actions required")
     owners = [set(),set()]
     result = []
     for r in rounds:
@@ -58,10 +62,17 @@ def trials(rounds, key):
         def affected(events):
             return [e for e in events if x and t <= e["ms"] <= t+WINDOW
                     and e["ms"] < min(20000,r["end"])]
+        damage = affected(r.get("damage",[]))
+        losses = affected(r.get("deaths",[]))
         result.append(dict(row=r, series=r["series"], x=x, y=y, t=t, bs=bb, limit=limit,
+                           has_tie=any(b["ms"] == t for b in bb),
                            status=status, full=full, hit=success, gap=gap, order=order,
-                           damage=affected(r.get("damage",[])), losses=affected(r.get("deaths",[]))))
-    if owners[0] & owners[1] or any(len(pool)>1 for pool in owners):
+                           damage=[e for e in damage if e["ms"] < limit],
+                           boundary_damage=[e for e in damage if e["ms"] == limit],
+                           post_damage=[e for e in damage if e["ms"] > limit],
+                           losses=[e for e in losses if e["ms"] <= limit],
+                           post_losses=[e for e in losses if e["ms"] > limit]))
+    if owners[0] & owners[1] or any(len(pool)>1 or not all(pool) for pool in owners):
         raise ValueError("Cross-player binding required")
     return result
 
@@ -109,6 +120,8 @@ def distribution(group, conditional):
     # the recipient deadline. Each assignment to k anchors has (n-k)! completions.
     if conditional:
         group = [z for z in group if z["full"] and z["bs"]]
+    if len(group)>16:
+        return None
     anchors = sorted((z for z in group if z["full"]),key=lambda z:-z["t"])
     feasible = [[(1<<j, int(matches(a["t"], b["bs"]))) for j,b in enumerate(group)
                  if b["limit"] > a["t"]+WINDOW] for a in anchors]
@@ -125,6 +138,7 @@ def distribution(group, conditional):
         return tuple(ways)
 
     hist = solve(0,0)
+    solve.cache_clear()
     if sum(hist) == 0:
         raise ValueError("Identity assignment missing")
     return hist
@@ -135,15 +149,19 @@ def exact(sample, conditional=False):
     for z in sample:
         groups[z["series"]].append(z)
     hist = [1]
+    obs = sum(z["full"] and z["hit"] for z in sample)
     for g in groups.values():
         h = distribution(g,conditional)
+        if h is None:
+            return dict(method="not_computed",reason="donor_limit",p=None,expected=None,
+                        n=sum(z["full"] and (not conditional or bool(z["bs"])) for z in sample),
+                        observed=obs,assignments=None,variable=None)
         total = [0]*(len(hist)+len(h)-1)
         for i,n in enumerate(hist):
             for j,m in enumerate(h):
                 total[i+j] += n*m
         hist = total
-    obs = sum(z["full"] and z["hit"] for z in sample)
-    return dict(n=len(hist)-1, observed=obs, expected=sum(i*n for i,n in enumerate(hist))/sum(hist),
+    return dict(method="exact", n=len(hist)-1, observed=obs, expected=sum(i*n for i,n in enumerate(hist))/sum(hist),
                 p=sum(hist[obs:])/sum(hist), assignments=sum(hist), variable=sum(n>0 for n in hist)>1)
 
 

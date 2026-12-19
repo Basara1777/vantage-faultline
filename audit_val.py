@@ -18,10 +18,11 @@ def population(root):
         n = int(g["team1_score"]) + int(g["team2_score"])
         for t in ("team1", "team2"):
             total[g[t + "_id"], g["map"]] += n
-            if "Cloud9" in g[t + "_name"] and g["map"] == "lotus":
-                focus[g[t + "_name"]] += n
+            if g[t + "_name"] in {"Cloud9", "Cloud9 GC"} and g["map"] == "lotus":
+                focus[(g[t + "_name"], g[t + "_id"])] += n
     return dict(events=Counter(events.values()), maps=Counter(g["map"] for g in games),
-                patches=Counter(g["patch"] for g in games), games=len(games), focus=focus,
+                patches=Counter(g["patch"] for g in games), games=len(games),
+                focus=[dict(team=k[0],rounds=n) for k,n in sorted(focus.items())],
                 team_maps=len(total), rounds=sum(total.values()) // 2,
                 quartiles=quantiles(total.values(), n=4, method="inclusive"),
                 ge100=sum(v >= 100 for v in total.values()))

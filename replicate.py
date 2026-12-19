@@ -16,6 +16,8 @@ def review(result, pairs):
     rows = sorted([row for row in pairs if row[1] and row[2]], key=lambda row: delay(*row[1:]))
     cards = "".join(card(row, result["ref"], False) for row in rows)
     test = result["test"]
+    median = result["ref"][0]
+    reference = f"+{median/1000:.3f}s" if median else "unknown"
     if result["key"] != ("attacker", "stealth-drone", "nebula-dissipate"):
         raise ValueError("Revisit the case interpretation")
     return header + f"""
@@ -29,8 +31,8 @@ def review(result, pairs):
     Across all attacks, shuffling gives {result["shuffle"][0]:.2f} expected hits.
     Among the {len(rows)} paired attacks, shuffling gives {result["paired"][0]:.2f}.
     Avoid treating the drone alone as a trigger. Compare the long gap with the quick pairs on video.</p>
-    <p>Earlier baseline · {result["ref"][2]} pairs · median +{result["ref"][0]/1000:.3f}s.
-    The sole long-gap outlier was a win. Unpaired openings are unclassified.</p></section>
+    <p>Earlier baseline · {result["ref"][2]} forward pairs · median {reference}.
+    Unpaired openings are unclassified.</p></section>
     <h2>Paired openings · shortest gap first</h2><main>{cards}</main>
     <p>Local evidence only. Review the video before interpreting a timing difference.</p></body></html>"""
 
@@ -45,7 +47,7 @@ def replicate(root):
     rounds = []
     for job in jobs:
         rounds.extend(one_game(*job, Counter()))
-    fit, held = split(rounds, 6)
+    fit, held = split(rounds, 6, allow_patch_transfer=True)
     ranking = screen(fit)
     result = dict(series=len(jobs), split=[len(fit), len(held)], candidates=len(ranking),
                   patches=[Counter(r["patch"] for r in rows) for rows in (fit,held)],

@@ -10,8 +10,14 @@ from grid import index, one_game, time_ms
 from faultline import opening, hit, delay, identity
 
 
+def event_matches(name, event):
+    if event == "Masters Toronto":
+        return name == "VALORANT Masters - Masters Toronto"
+    return name == event or name.partition(" - ")[0] == event
+
+
 def select(root, event, team_id=None, map_name=None, lineup=None):
-    series = {s["series_id"]: s for s in index(root, "val/series.csv") if event in s["event"]}
+    series = {s["series_id"]: s for s in index(root, "val/series.csv") if event_matches(s["event"], event)}
     rosters = defaultdict(list)
     for p in index(root, "meta/rosters.csv"):
         if p["title"] == "val" and p["participation_status"] == "active":

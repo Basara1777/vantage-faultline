@@ -14,7 +14,7 @@ def evaluate(data):
     if data.get("scope") != "GC-NA-v2" or any(r["competition"] != "Game Changers NA"
             or r["team_name"] != "Cloud9 GC" for r in data["rounds"]):
         raise ValueError("Invalid audit scope. Rebuild the cache.")
-    train, test = split(data["rounds"])
+    train, test = split(data["rounds"], allow_patch_transfer=True)
     ranking = screen(train)
     keys = [ranking[0][2], max(ranking, key=lambda row: row[1])[2]]
     results: dict = dict(audit=data["audit"], candidates=len(ranking),
@@ -73,8 +73,8 @@ def report(result, evidence):
     template = Path(__file__).with_name("review.html").read_text(encoding="utf-8")
     values = dict(total=held["n"], anchors=held["anchors"], matched=len(rows),
                   hits=held["timing"][5000][0], expected=f'{case["shuffle"][0]:.2f}',
-                  paired=case["paired"][0], sample=ref[2], typical=f'{ref[0]/1000:.3f}',
-                  cutoff=f'{(ref[0]+max(1000,3*1.4826*ref[1]))/1000:.3f}',
+                  paired=case["paired"][0], sample=ref[2], typical=f'{ref[0]/1000:.3f}' if ref[0] else 'unknown',
+                  cutoff=f'{(ref[0]+max(1000,3*1.4826*ref[1]))/1000:.3f}' if ref[0] else 'unknown',
                   reverse=buckets["reversed"], fit=case["train"]["n"],
                   prior=case["extension"][0], later=case["extension"][1],
                   control=control["test"]["timing"][5000][0],

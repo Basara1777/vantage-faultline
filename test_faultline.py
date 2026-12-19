@@ -84,7 +84,8 @@ class Pilot(unittest.TestCase):
     def test_real_reproduction(self):
         data = json.loads(Path("local/cache.json").read_text(encoding="utf8"))
         self.assertEqual(data.get("scope"), "GC-NA-v2")
-        fit, hold = split([r for r in data["rounds"] if r["competition"] == "Game Changers NA"])
+        fit, hold = split([r for r in data["rounds"] if r["competition"] == "Game Changers NA"],
+                          allow_patch_transfer=True)
         self.assertEqual((len(fit), len(hold)), (84, 63))
         key = screen(fit)[0][2]
         ref = baseline(observations(fit, key))

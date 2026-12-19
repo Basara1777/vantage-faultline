@@ -21,9 +21,19 @@ def identity(r):
             tuple(sorted(tuple(pair) for pair in r["roles"])))
 
 
-def split(rounds, cut=4):
-    if len({identity(r) for r in rounds}) != 1:
+def guard(rounds):
+    if len({identity(r) for r in rounds}) > 1:
         raise ValueError("Mixed team, circuit, map, lineup or roster")
+    patches = {}
+    for r in rounds:
+        if patches.setdefault(r["series"], r.get("patch")) != r.get("patch"):
+            raise ValueError("Patch changed inside a series")
+
+
+def split(rounds, cut=4, *, allow_patch_transfer=False):
+    guard(rounds)
+    if not allow_patch_transfer and len({r.get("patch") for r in rounds}) > 1:
+        raise ValueError("Explicit patch transfer required")
     groups = list(dict.fromkeys(r["series"] for r in rounds))
     if not 0 < cut < len(groups):
         raise ValueError("Not enough series")
@@ -35,6 +45,7 @@ def split(rounds, cut=4):
 
 
 def observations(rounds, key):
+    guard(rounds)
     side, a, b = key
     rows = []
     owners = {a:set(), b:set()}
@@ -49,7 +60,8 @@ def observations(rounds, key):
                 owners[c["ability"]].add(c["player_id"])
                 agents[c["ability"]].add(c["agent"])
         rows.append((r, x, y))
-    if a == b or owners[a] & owners[b] or agents[a] & agents[b]:
+    if (a == b or owners[a] & owners[b] or agents[a] & agents[b]
+            or any(len(pool)>1 or not all(pool) for pool in owners.values())):
         raise ValueError("Expected distinct players and agents across rounds")
     return rows
 
@@ -77,6 +89,7 @@ def expectation(groups, w=5000):
 
 
 def screen(train):
+    guard(train)
     support = defaultdict(Counter)
     for r in train:
         casts = opening(r)
@@ -110,8 +123,11 @@ def permutation(rows, matched=False, economy=False, draws=9999):
 
 def baseline(rows):
     ds = [delay(x, y) for _, x, y in rows if x and y]
+    if not ds:
+        raise ValueError("No paired observations")
+    ds = [d for d in ds if d > 0]
     if len(ds) < 10:
-        raise ValueError("Insufficient paired observations")
+        return None, None, len(ds)
     m = median(ds)
     return m, median(abs(t - m) for t in ds), len(ds)
 
@@ -124,6 +140,8 @@ def classify(d, ref):
         return "tie"
     if d < 0:
         return "reversed"
+    if m is None or mad is None:
+        return "unknown"
     if abs(d - m) > max(1000, 3 * 1.4826 * mad):
         return "outlier"
     return "in band"

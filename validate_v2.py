@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 from statistics import median
 
-from faultline import identity, opening, split
+from faultline import identity, opening, split, guard
 from timing import trials, counts, exact, bh, origin, curves, matches, WINDOW
-from constraints import Rule, retrieve, MODES
+from constraints import Rule, retrieve
 from grid import boundary
 
 OUT = Path("local")
@@ -22,6 +22,7 @@ def cohort_groups(rows):
 
 
 def discover(train):
+    guard(train)
     support = defaultdict(Counter)
     for r in train:
         first = opening(r)
@@ -59,7 +60,7 @@ def rotate(sample):
 
 def stress_counts(evidence):
     stress = [e["diagnosis"]["stress"] for e in evidence["examples"] if "stress" in e["diagnosis"]]
-    return {shift:{mode:Counter(s[shift][mode]["status"] for s in stress) for mode in MODES}
+    return {shift:{mode:Counter(s[shift][mode]["status"] for s in stress) for mode in evidence["rule"]["policies"]}
             for shift in (500,750,1000)}
 
 
@@ -79,7 +80,7 @@ def assess(rows,key):
                   slack=median(slack) if slack else None, counters=len(counter),
                   controls=rotate(sample),versions=Counter(r["patch"] for r in rows))
     result["stable"] = (len(success)>=4 and 2*len(success)>=stats["full"] and
-                       all(s["observed"]>s["expected"] for s in result["by_series"]))
+                       all(s["expected"] is not None and s["observed"]>s["expected"] for s in result["by_series"]))
     result["tight"] = bool(slack and median(slack)<=1000)
     return result,sample
 
@@ -94,24 +95,26 @@ def summarize(rows):
         if depth<4:
             continue
         eligible += 1
-        train, held = split(group,depth-2)
+        train, held = split(group,depth-2,allow_patch_transfer=True)
         for key in discover(train):
             result,sample = assess(held,key)
             result["train"] = counts(trials(train,key))
             candidates.append(result)
             refs.append(sample)
     for method in ("exposure","conditional"):
-        for c,q in zip(candidates,bh([c[method]["p"] for c in candidates])):
-            c[method]["q"] = q
+        ps = [c[method]["p"] for c in candidates]
+        for c,q in zip(candidates,bh([1 if p is None else p for p in ps])):
+            c[method]["q"] = None if c[method]["p"] is None else q
     totals = Counter()
     examples = []
     for c,sample in zip(candidates,refs):
         ctrl = c["controls"]
         gates = dict(stable=c["stable"],tight=c["tight"],counter=c["counters"]>0,
-                     exposure_q=c["exposure"]["q"]<=.1, paired_q=c["conditional"]["q"]<=.1)
+                     exposure_q=c["exposure"]["q"] is not None and c["exposure"]["q"]<=.1,
+                     paired_q=c["conditional"]["q"] is not None and c["conditional"]["q"]<=.1)
         gates["demo"] = all(gates[k] for k in ("stable","tight","counter"))
         gates["supported"] = all(gates.values())
-        gates["illusion"] = (c["stats"]["full_hits"]>=4 and c["conditional"]["p"]>.1
+        gates["illusion"] = (c["stats"]["full_hits"]>=4 and c["conditional"]["p"] is not None and c["conditional"]["p"]>.1
                              and ctrl["before"]!=ctrl["after"])
         totals.update(gates)
         c["gates"] = gates
@@ -131,7 +134,7 @@ def summarize(rows):
 
 def pilot(name,key,cut):
     rows = json.loads((OUT/name).read_text(encoding="utf8"))["rounds"]
-    train,held = split(rows,cut)
+    train,held = split(rows,cut,allow_patch_transfer=True)
     samples = [trials(g,key) for g in [train,held]]
     rule = (Rule("GC NA historical hypothesis",(*key[1:],"high-gear"),((1,5000),(1,5000)),15000)
             if cut==4 else Rule("Pearl historical hypothesis",key[1:],((1,5000),),15000))
@@ -140,6 +143,7 @@ def pilot(name,key,cut):
         search = retrieve(rule,sample)
         flags = Counter(flag for e in search["examples"] for flag in e["flags"])
         results.append(dict(stats=counts(sample),curve=curves(sample), exposure=exact(sample),
+                            series_count=len({z["series"] for z in sample}), controls=rotate(sample),
                             conditional=exact(sample,True), flags=flags,stress=stress_counts(search),
                             diagnosis=Counter(e["diagnosis"]["status"] for e in search["examples"]),
                             evidence=search))

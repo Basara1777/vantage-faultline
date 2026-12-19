@@ -10,10 +10,15 @@ from typing import Any
 LINEUP = sorted("fade neon omen viper vyse".split())
 
 
-def time_ms(iso):
+def instant(iso):
     stamp = datetime.fromisoformat(iso)
     if stamp.tzinfo is None:
         stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp.astimezone(timezone.utc)
+
+
+def time_ms(iso):
+    stamp = instant(iso)
     return (stamp - datetime(1970, 1, 1, tzinfo=timezone.utc)) // datetime.resolution // 1000
 
 
@@ -107,8 +112,8 @@ def one_game(root, series, game, team, audit, streams=None):
                 meta = linked.pop(e["id"], None)
                 if meta is None:
                     audit["unmatched"] += 1
-                elif (meta["player_id"], meta["ability"], meta["occurred_at"], meta["series_id"]) != (
-                        a, b, envelope["occurredAt"], sid):
+                elif (meta["player_id"], meta["ability"], instant(meta["occurred_at"]), meta["series_id"]) != (
+                        a, b, instant(envelope["occurredAt"]), sid):
                     audit["join_conflicts"] += 1
                     meta = None
                 else:
@@ -180,7 +185,7 @@ def one_game(root, series, game, team, audit, streams=None):
             if any(0 <= t - r["start"] < boundary(r) for t in records):
                 audit[name + "_openings"] += 1
                 r["dirty"] = True
-        if any(0 <= dt < boundary(r) for dt in r["faults"]):
+        if any(dt < boundary(r) for dt in r["faults"]):
             r["dirty"] = True
         if r["end"] <= 0 or any(c["ms"] > r["end"] for c in r["casts"]):
             r["dirty"] = True

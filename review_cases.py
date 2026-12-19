@@ -21,22 +21,37 @@ def linked_cases(record, shift=1000, tolerance=250):
             raise ValueError("Choose a tested delay")
         stress = diagnosis["stress"]
         outcomes = stress[shift] if shift in stress else stress[str(shift)]
-        # A shifts for pairs, B for A-B-C. Compare the observed A-to-B gap.
+        # Legacy trace links retain their original first-gap-only semantics.
+        legacy = record["rule"]["version"] == "1.5"
         direction = 1 if len(record["rule"]["skills"])==3 else -1
         target = row["gap"] + direction*shift
         links = []
+        matches = {policy:[] for policy in outcomes}
+        targets = {}
+        for policy, result in outcomes.items():
+            times = result["proposed_ms"]
+            targets[policy] = None if None in times else [b-a for a,b in zip(times,times[1:])]
         for other in evidence:
             if other["anchor"] == row["anchor"]:
                 continue
             tags = list(other["flags"])
-            if other["gap"] is not None and abs(other["gap"]-target)<=tolerance:
+            times = other["diagnosis"]["times_ms"]
+            if None not in times:
+                gaps = [b-a for a,b in zip(times,times[1:])]
+                for policy,expected in targets.items():
+                    if expected and len(gaps)==len(expected) and all(
+                            abs(x-y)<=tolerance for x,y in zip(expected,gaps)):
+                        matches[policy].append(other["anchor"])
+                        if not legacy:
+                            tags.append("near "+policy)
+            if legacy and other["gap"] is not None and abs(other["gap"]-target)<=tolerance:
                 tags.append("near simulated gap")
             if tags:
                 links.append(dict(anchor=other["anchor"], tags=tags,
                                   same_patch=other["patch"]==row["patch"],
                                   same_origin_zone=(other["origin_zone"]==row["origin_zone"]
                                                     if row["origin_zone"] and other["origin_zone"] else None)))
-        pointers.append(dict(base=row["anchor"],target_ms=target,
+        pointers.append(dict(base=row["anchor"],target_ms=target,targets=targets,matches=matches,
                              simulation=outcomes, historical=links))
     return pointers
 
@@ -63,8 +78,7 @@ def main():
     target.write_text(json.dumps(dict(record=record, links=links,shift=args.shift,tolerance=args.tolerance),
                                  indent=2),encoding="utf8")
     print(args.case, len(links),"base cases",Counter(tag for e in record["examples"] for tag in e["flags"]),
-          "bases with a near-gap match",sum(any("near simulated gap" in h["tags"]
-                                                for h in link["historical"]) for link in links))
+          "bases with a fixed-policy match",sum(bool(link["matches"]["fixed"]) for link in links))
 
 
 if __name__=="__main__":
