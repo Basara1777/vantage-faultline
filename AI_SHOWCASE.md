@@ -4,6 +4,14 @@
 
 Our initial question was whether we could identify a fragile opening from event data. Zero pairs passed the original screen. The owner kept that result and approved a narrower question. Given a timing rule, which responses still fit, and which rounds should a coach inspect? The [offline demo](web/index.html) lets a reviewer test this question without access to licensed matches.
 
+## Phase 2C · Making the exception visible
+
+After comparing public entries, the owner approved a change to the first screen. We put the scouting question ahead of the controls. Codex separated the published Cloud9 aggregate from the fictional interactive rounds and added a scrubber and printable coach brief. A reviewer can now challenge the timing assumption and compare rounds without mistaking the 301 ms synthetic recovery for a measured Cloud9 adjustment.
+
+Three earlier Codex research agents covered rules, competitors and coach workflows. The owner brought a separate Gemini review to the timing-policy decision. Two corrections had different origins. A roster audit caught a team-name filter that pooled different competitions. The follow-policy challenge exposed a difference between moving both actions equally and finding the smallest feasible recovery. The owner retained the negative screen and approved the narrower scope.
+
+The replay reads the same JavaScript solver outputs used by the verdict. Switching playback leaves the scenario unchanged. During the first browser run, a new test looked for the brief on the evidence tab. We fixed the test navigation and repeated the offline and static checks. Edge printed separate one-page samples and the tests verified the aggregate and synthetic labels. The video uses a synthetic English voice, a new offline screen capture, the earlier PyCharm GUI evidence and fresh parity output. The review note shown in the demo is scripted. No coach evaluation is implied.
+
 ## Phase 2B · From solver output to coach review
 
 On 19 December 2026 the owner requested a single-screen workspace and a strict offline boundary. Codex added invented damage and loss markers, built the static interface and checked the frozen schema and engine against both the synthetic and local exports. We kept the tested engine source intact. The browser recalculates proposed schedules but preserves the original statistical tests. Playwright checked that editing a scenario left both the curves and the test table unchanged.

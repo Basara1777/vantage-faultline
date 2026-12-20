@@ -347,6 +347,125 @@ dialog::backdrop{background:#03060abb;backdrop-filter:blur(3px)}
  .policies button{font-size:12px}.network .cap{padding:6px}.meta #networkRound{display:none}
  .slacks small{max-width:76px;justify-self:center}.slacks div{align-content:space-between}
 }
+
+.top{gap:clamp(19px,3.3vw,52px)}
+nav{gap:clamp(12px,1.8vw,30px)}
+.scout{max-width:1260px;margin:auto}
+.briefTop,.enterDemo,.stripKey,.evidenceCard>.row{justify-content:space-between}
+.briefTop{margin:18px 0 14px}
+.briefTop .tag:first-child{background:#152937;color:var(--blue)}
+.hero,.briefGrid{display:grid;grid-template-columns:1fr 1fr}
+.hero{background:linear-gradient(109deg,#19232c 0,#11171d 57%,transparent 90%),radial-gradient(circle at 85% 55%,#223028,transparent 50%),#0f161e;isolation:isolate;position:relative;border-color:#34414a}
+.hero:before{content:"";position:absolute;inset:0 0 0 40%;background:radial-gradient(#586a77 1px,transparent 1.3px) center/18px 18px;mask-image:linear-gradient(90deg,transparent,#0008);z-index:-1}
+.headline,.sequence{padding:clamp(28px,3vw,50px)}
+.kicker{display:flex;align-items:center;gap:10px;font:600 12px/1.4 var(--mono);letter-spacing:1.6px;color:var(--blue)}
+.headline h1{font-size:clamp(36px,4.2vw,64px);letter-spacing:-2px;margin:10px 0;font-weight:680}
+.headline h1 span{color:#697d8f}
+.bigStat{font:500 clamp(28px,3.5vw,52px)/1 var(--mono);letter-spacing:-2px;color:#9daebd;margin:18px 0 10px}
+.bigStat strong{color:var(--lime);font:750 clamp(64px,7.4vw,112px)/.9 'Segoe UI',sans-serif;letter-spacing:-5px}
+.headline p{font-size:clamp(17px,1.42vw,22px);color:#d5dfe9;max-width:430px;line-height:1.4}
+.headline b{color:var(--text)}
+.sequence{display:grid;align-content:center;gap:10px;text-align:center}
+.castPair{display:flex;align-items:center;gap:6px;padding-bottom:16px}
+.castPair>div:not(.interval){flex:0 0 32%;font-size:20px;font-weight:650}
+.castPair svg,.castPair small{display:block;margin:auto;width:100%;max-width:136px}
+.castPair small{font-weight:400;font-size:13px}
+.interval{flex:1 1 auto;color:#cedbe4;margin-bottom:50px;font:14px var(--mono)}
+.interval i{display:block;position:relative;height:1px;margin:10px 0 15px;background:linear-gradient(to right,var(--blue),var(--lime))}
+.interval i:after{content:'';position:absolute;width:7px;height:7px;right:0;top:-4px;border-top:1px solid var(--lime);border-right:1px solid var(--lime);transform:rotate(45deg)}
+.stripKey{font:600 13px var(--mono)}
+.strip{display:grid;grid-template-columns:repeat(13,1fr);gap:5px}
+.strip i{background:var(--lime);height:12px;border-radius:2px}
+.strip i:last-child{background:repeating-linear-gradient(-45deg,#ffc372 0 3px,#544730 3px 6px)}
+.briefGrid{gap:14px;margin:14px 0;grid-template-columns:1.2fr 1fr}
+.scout .briefGrid section,.enterDemo{padding:21px 26px}
+.evidenceCard>.row{flex-wrap:wrap}
+.evidenceCard h2{font-size:19px}
+.evidenceCard button{min-height:32px;padding:5px 11px}
+#reading h3{margin-top:12px;font-size:16px}
+.briefGrid p,.enterDemo p{font-size:14px;line-height:1.5;margin:5px 0;color:#b6c2cf}
+#reading small{display:block;margin-top:10px}
+.task .kicker{color:var(--amber)}
+.task h2{font-size:23px;margin-top:14px;letter-spacing:-.6px}
+.task h2+p{font-size:16px;color:var(--text)}
+.enterDemo{border-radius:10px;border:1px solid #364235;background:#182019}
+.enterDemo b{font-size:17px}
+.enterDemo p{margin:2px 0 0}
+.enterDemo .primary{font-size:14px;padding:12px 22px;flex:none}
+.diagramTabs{gap:18px}
+.diagramTabs button{font-size:14px;font-weight:600;color:var(--muted)}
+.diagramTabs [aria-pressed=true]{color:var(--text)}
+.diagramTabs [aria-pressed=true] svg{color:var(--lime)}
+#transport{display:flex;align-items:center;gap:12px;padding:5px 18px;background:#101419;color:#b0bfce;font-size:12px;border-top:1px solid #262e36}
+#transport button{flex:none;min-width:62px;min-height:30px;color:var(--lime);font-weight:600;border:1px solid #364235}
+#transport input{margin:0;flex:1;min-width:40px}
+#track{padding:4px;border:1px solid #3a404a;background:#1b2027;border-radius:5px;font-size:12px}
+#clock{font:13px var(--mono);color:#e0e7f1}
+.pending{opacity:.32}
+.justCast{filter:drop-shadow(0 0 10px currentColor)}
+.field{display:flex;align-items:center;justify-content:center;gap:5%;height:196px}
+.field>svg{height:96%;width:63%}
+.castList{width:32%;font:13px var(--mono);display:grid;gap:12px;overflow-wrap:anywhere}
+.castList b{display:inline-block;min-width:55%}
+.castList small{font:12px/1.4 "Segoe UI",sans-serif}
+.comparison>.cap{gap:12px}
+#compareStatus{margin-left:auto}
+#openReport{min-height:30px;padding:4px 10px}
+#paper{display:none}
+dialog:has(.sheet){max-width:min(720px,96vw)}
+.sheet{overflow-wrap:anywhere}
+.sheet h2{font-size:25px;margin:5px 0 16px;line-height:1.2}
+.sheet section{padding:10px 0;border-top:1px solid var(--line);break-inside:avoid}
+#content .sheet p,.sheet p{font-size:14px;color:#bcc7d1;white-space:pre-line;margin:3px 0}
+.sheet h3{color:var(--lime)}
+#content:has(.sheet){padding:14px 24px}
+@media(min-width:981px) and (max-height:805px){
+ .briefTop{margin:10px 0}.headline,.sequence{padding:26px 40px}.castPair svg{max-width:112px}
+ .scout .briefGrid section,.enterDemo{padding:14px 22px}.bigStat{margin:9px 0}.bigStat strong{font-size:82px}
+ .briefGrid{margin:10px 0}.field{height:166px}.castList{gap:7px}
+ #transport{padding-block:3px}
+}
+@media(max-width:1120px){.top{gap:18px}.meta{gap:6px}.diagramTabs{gap:10px}}
+@media(max-width:920px){
+ .headline,.sequence{padding:24px}.scout .briefGrid section,.enterDemo{padding:16px}
+ .kicker{letter-spacing:1px;font-size:11px}
+ nav .icon{display:none}.top{gap:12px}
+}
+@media(max-width:780px){
+ .top{gap:0}.briefGrid{grid-template-columns:1fr}
+ .enterDemo{flex-wrap:wrap}.castPair>div:not(.interval){font-size:16px}
+ .interval{font-size:12px}.headline,.sequence{padding:18px}
+ .castList{font-size:12px}.castList b{display:block}
+}
+@media(max-width:650px){
+ .hero{grid-template-columns:1fr}.sequence{padding-top:0;gap:6px}
+ .headline h1{font-size:33px;margin-bottom:4px;letter-spacing:-1px}
+ .bigStat{margin:4px 0 8px}.bigStat strong{font-size:58px;letter-spacing:-3px}
+ .headline p{font-size:16px}.castPair svg{max-width:82px}
+ .castPair{padding-bottom:4px}.castPair small,.sequence small{font-size:11px}
+ .briefTop{gap:4px;margin:10px 0}.briefTop .btn{font-size:11px;padding:5px 8px;min-height:34px}
+ .briefGrid{margin:10px 0;gap:10px}.briefGrid .switch{width:auto}.switch button{white-space:nowrap;font-size:12px}
+ .intro .switch button{white-space:normal}
+ .scout .briefGrid section,.enterDemo{padding:14px}
+ .task h2{font-size:20px;margin-top:7px}.enterDemo .primary{width:100%}
+ .network .cap{padding-block:7px;flex-wrap:wrap}
+ .diagramTabs button{font-size:12px}.diagramTabs button .icon{display:none}
+ .field{height:180px;gap:3%}.castList{gap:5px;font-size:11px;width:37%}.castList small{font-size:10px}
+ #transport{gap:8px;padding:5px 9px}#transport button{min-height:35px}
+ #track{font-size:11px;padding:3px}
+ .comparison>.cap{flex-wrap:wrap;gap:5px}#compareStatus{order:3;flex-basis:100%}
+ #openReport{margin-left:auto;min-height:36px}
+ #content:has(.sheet){padding:12px}
+}
+@media(max-width:365px){.briefTop .btn svg{display:none}.briefTop .tag{letter-spacing:.5px}.kicker{letter-spacing:.45px}.diagramTabs{gap:8px}}
+@media print{
+ @page{size:A4;margin:15mm}
+ body:has(#paper .sheet)>:not(#paper){display:none!important}
+ body:has(#paper .sheet),#paper,#paper *{background:white!important;color:#101419!important;box-shadow:none!important}
+ dialog::backdrop{display:none!important}
+ #paper{display:block}#paper .sheet p{font-size:11pt}
+ #paper .sheet section{border-color:#a0aab7}
+}
 </style>
 </head>
 <body>
@@ -354,8 +473,9 @@ dialog::backdrop{background:#03060abb;backdrop-filter:blur(3px)}
 <header><div class="wrap row top">
 <div class="brand"><svg viewBox="0 0 38 36" aria-hidden="true"><path d="M1 3h36l-6 8H13l-3.5 5H24L5 34l5-11H0l9-13Z" fill="currentColor"/><path d="M26 16h5l-15 14Z" fill="currentColor"/></svg><span>FAULTLINE<small>VANTAGE</small></span></div>
 <nav aria-label="Analysis views">
-<button data-tab="stress" aria-pressed="true"><i data-icon="network"></i>Stress Test</button>
-<button data-tab="heat" aria-pressed="false"><i data-icon="grid"></i>Heatmap Illusion</button>
+<button data-tab="brief" aria-pressed="true"><i data-icon="target"></i>Scout Brief</button>
+<button data-tab="stress" aria-pressed="false"><i data-icon="network"></i>Stress Test</button>
+<button data-tab="heat" aria-pressed="false"><i data-icon="grid"></i>Heatmap<span class="wide"> Illusion</span></button>
 <button data-tab="evidence" aria-pressed="false"><i data-icon="chart"></i>Follow-Up<span class="wide"> Evidence</span></button>
 </nav>
 <div class="actions row">
@@ -365,7 +485,7 @@ dialog::backdrop{background:#03060abb;backdrop-filter:blur(3px)}
 <button id="help" aria-label="Guide" title="Guide"><i data-icon="help"></i></button>
 </div></div></header>
 <main class="wrap" data-enter>
-<div class="heading">
+<div class="heading" hidden>
 <div class="identity">
 <div class="badges row"><span id="source"></span><span class="tag">Exploratory</span><span id="mode"></span></div>
 <h1><button id="choose" aria-haspopup="dialog"><span id="caseName">Loading cases</span><i data-icon="down"></i></button></h1>
@@ -379,6 +499,7 @@ dialog::backdrop{background:#03060abb;backdrop-filter:blur(3px)}
 <footer class="row"><span><i data-icon="lock"></i>Offline workspace &nbsp; / &nbsp; Contract 2.0.0</span><span id="status"></span></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="row cap"><h2 id="modalTitle"></h2><button id="close" aria-label="Close"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
+<div id="paper"></div>
 <div id="toast" role="status" hidden></div>
 <div id="pinned" class="badges row" hidden></div>
 <noscript>JavaScript is required to run this offline analysis.</noscript>
@@ -567,6 +688,184 @@ async function verifySnapshot(doc) {
 }
 
 ;
+// scouting.js
+// Published aggregate only. No case IDs, coordinates or per-round records.
+// Provenance: docs/VALIDATION_V2.md, Lotus attack, two later series.
+const lotus = {
+  finding:'Arc Rose followed Haunt within five seconds in 12 of 13 complete windows.',
+  review:'Was the setup different, or did the timing change?',
+  limit:'Conditional p = 0.00617 · BH q = 0.9692. None of 551 candidate pairs passed every original screen.',
+  stress:'Delay Haunt by 1 s and hold Arc Rose fixed. Under a 15 s deadline, 8 of 11 eligible schedules conflict. Moving both by 1 s keeps all 11 feasible.'
+}
+function emblem(rose) {
+  const mark=rose?Array.from({length:6},(_,i)=>`<path transform="rotate(${i*60})" d="M0-6L-8-17 0-31 8-17Z"/>`).join('')+'<circle r="4"/>':
+    '<path d="M-32-8Q0-34 32-8L20 8 0 21-20 8Z M-27-14L-31-25-12-17 M27-14L31-25 12-17"/><circle cy="-3" r="12"/><path d="M0-12L4-3 0 7-4-3Z M-14 16L-9 24M14 16L9 24"/>'
+  return `<svg class="${rose?'green':'blue'}" viewBox="-58 -58 116 116" fill="none" stroke="currentColor" aria-hidden="true">
+    <circle r="51" opacity=".25" stroke-dasharray="2 4"/><path d="M0-45 40-23V23L0 45-40 23V-23Z" class="facet"/>
+    <path d="M-43-15V-25L-34-30 M43 15V25L34 30 M-43 15V25L-34 30 M43-15V-25L34-30" stroke-width="2"/>
+    <g stroke-width="2.3" stroke-linejoin="round">${mark}</g></svg>`
+}
+function scoutBrief(){
+  document.body.classList.remove('edited')
+  $('status').textContent='Source · GRID analysis / Validation V2'
+  $('view').innerHTML=`<div class="scout">
+    <div class="row briefTop"><div class="badges row"><span class="tag">GRID aggregate</span><span class="tag">Exploratory</span></div>
+    <button id="lotusPrint" class="btn">${icon('notes')}Coach brief</button></div>
+    <div class="hero panel"><div class="headline">
+      <div class="kicker"><i class="dot"></i> VCT AMERICAS &nbsp; / &nbsp; LOTUS &nbsp; / &nbsp; ATTACK</div>
+      <h1>Cloud9<span> · </span>Lotus</h1>
+      <div class="bigStat"><strong>12</strong> / 13</div>
+      <p>Arc Rose followed Haunt within <b>5 seconds</b> in 12 of 13 complete windows.</p>
+    </div>
+    <div class="sequence">
+      <div class="castPair"><div>${emblem(false)}Haunt<small>Trigger</small></div><div class="interval"><b>0 &lt; Δ ≤ 5 s</b><i></i></div><div>${emblem(true)}Arc Rose<small>Follow-up</small></div></div>
+      <div class="row stripKey"><span class="green">12 paired</span><span class="amber">1 exception</span></div>
+      <div class="strip" aria-label="12 paired windows and one exception, grouped by result">${'<i></i>'.repeat(12)}<i></i></div>
+      <small>Grouped by result · No round order shown</small>
+    </div></div>
+    <div class="briefGrid"><section class="panel evidenceCard">
+      <div class="row"><h2>Evidence</h2><div class="switch"><button id="sample">Observed</button><button id="paperTest">+1 s test</button></div></div>
+      <div id="reading" aria-live="polite"></div>
+    </section><section class="panel task">
+      <div class="kicker">${icon('target')} VOD REVIEW</div>
+      <h2>Start with the exception.</h2><p>${lotus.review}</p>
+      <p>Compare the opening positions and first contact against a paired round before calling this a set play.</p>
+    </section></div>
+    <div class="row enterDemo"><div><b>Try a separate timing scenario</b><p>Signal / Cascade uses synthetic casts. It does not replay Cloud9.</p></div>
+      <button class="primary" id="tryDemo">Open synthetic demo ${icon('next')}</button></div>
+  </div>`
+  const read=test=>{
+    $('sample').setAttribute('aria-pressed',!test)
+    $('paperTest').setAttribute('aria-pressed',test)
+    $('reading').innerHTML=test?
+      `<h3 class="amber">Hypothetical · 11 eligible baselines</h3><p>${lotus.stress}</p><small>Exploratory timing constraints only. No outcome estimate.</small>`:
+      `<h3>20 attack rounds · 14 triggers · 13 full windows</h3><p>Two later series produced 4/4 and 8/9 pairs. <b>Dependency remains unconfirmed.</b></p><small>${lotus.limit}</small>`
+  }
+  $('sample').onclick=()=>read(false)
+  $('paperTest').onclick=()=>read(true)
+  read(false)
+  $('pinned').innerHTML='<span class="tag">GRID AGGREGATE</span><span class="tag">EXPLORATORY</span>'
+  $('tryDemo').onclick=()=>{loadDoc(demo);window.scrollTo(0,0);$('view').focus({preventScroll:true})}
+  $('lotusPrint').onclick=()=>showReport('GRID AGGREGATE','Cloud9 · Lotus / Attack',[
+    ['Observed pattern',lotus.finding+' Across two later VCT Americas series, 20 attack rounds produced 14 triggers. The series splits were 4/4 and 8/9.'],
+    ['Review the exception',lotus.review+' Compare starting positions and first contact against a paired round.'],
+    ['Hypothetical timing test',lotus.stress],
+    ['Evidence limits',lotus.limit+' This observation cannot establish intent or a required sequence.'],
+    ['Source','GRID · Validation V2 · Aggregate only. Individual rounds require authorized local review.']
+  ])
+}
+
+// Playback uses the same schedule as the verdict. No interpolation of player movement.
+let field=false, frameId=0
+function stopReplay(){
+  cancelAnimationFrame(frameId)
+  frameId=0
+  if($('play'))$('play').textContent='▶ Play'
+}
+function origins(r,times){
+  const pts=r.xy_cm.filter(Boolean)
+  const axes=[0,1].map(j=>pts.length?pts.map(p=>p[j]):[0])
+  const span=axes.map(a=>Math.max(...a)-Math.min(...a))
+  const mid=axes.map(a=>(Math.max(...a)+Math.min(...a))/2)
+  const scale=Math.min(330/Math.max(1,span[0]),122/Math.max(1,span[1]),.105)
+  const x=a=>220+(a-mid[0])*scale, y=a=>94-(a-mid[1])*scale
+  const step=1000*scale
+  const color=['blue','amber','green']
+  return `<div class="field"><svg viewBox="0 0 440 188" role="img" aria-label="Static cast origins on a 10 metre grid">
+    <defs><pattern id="fieldGrid" width="${step}" height="${step}" x="${x(0)}" y="${y(0)}" patternUnits="userSpaceOnUse">
+    <path d="M0 ${step}V0H${step}" stroke="#556574" fill="none"/></pattern></defs>
+    <rect width="440" height="188" fill="url(#fieldGrid)"/>
+    <path stroke="#8695a7" fill="none" d="M6 26V6H26M414 6H434V26M6 162V182H26M414 182H434V162"/>
+    ${r.xy_cm.map((p,i)=>!p?'':`<g class="pin ${color[i]}" data-idx="${i}" transform="translate(${x(p[0])} ${y(p[1])})">
+      <title>${names()[i]} · ${secs(times[i])}</title><circle r="24" fill="currentColor" opacity=".12"/>
+      <circle r="17" fill="#10151a" stroke="currentColor" stroke-width="1.5"/>
+      <g transform="scale(.52)" fill="none" stroke="currentColor" stroke-width="3">${glyph(i)}</g></g>`).join('')}
+    </svg><div class="castList">${times.map((t,i)=>`<div data-idx="${i}" class="${color[i]}"><b>P${1+i%2} · ${names()[i]}</b> ${secs(t)}${!r.xy_cm[i]?' · No origin':''}</div>`).join('')}
+    <small>10 m grid · Cast origin only<br>Positions held fixed</small></div></div>`
+}
+function drawReplay(r,o,observed=false){
+  stopReplay()
+  const shown=observed?null:o
+  const times=shown?.proposed_ms??r?.times_ms
+  const draw=()=>{
+    $('networkTab').setAttribute('aria-pressed',!field)
+    $('fieldTab').setAttribute('aria-pressed',field)
+    $('graph').innerHTML=r?(field?origins(r,times):networkGraph(r,shown)):'<p>No observed trigger in this sample.</p>'
+  }
+  draw()
+  $('fieldTab').disabled=!r
+  $('transport').hidden=!r
+  $('transport').innerHTML=''
+  if(!r)return
+  const end=Math.max(1000,...times.filter(Number.isFinite))
+  $('transport').innerHTML=`<button id="play">▶ Play</button><select id="track" aria-label="Playback schedule" ${o?'':'disabled'}>
+    ${o?'<option value="proposal">Proposed</option>':''}<option value="baseline" ${observed?'selected':''}>Observed</option></select>
+    <input id="seek" aria-label="Replay time in milliseconds" type="range" min="0" max="${end}" value="${end}">
+    <output id="clock" for="seek"></output>`
+  $('track').onchange=()=>{
+    drawReplay(r,o,$('track').value==='baseline')
+    $('track').focus({preventScroll:true})
+  }
+  const seek=$('seek')
+  function paint(t){
+    seek.value=t
+    seek.style.setProperty('--fill',100*t/end+'%')
+    $('clock').textContent=secs(t)
+    document.querySelectorAll('#graph .node, #graph [data-idx]').forEach((el,j)=>{
+      const at=times[el.dataset.idx??j]
+      el.classList.toggle('pending',at===null||t<at)
+      el.classList.toggle('justCast',at!==null&&t>=at&&t-at<300&&t<end)
+    })
+  }
+  for(const id of ['fieldTab','networkTab'])$(id).onclick=()=>{field=id==='fieldTab';draw();paint(+seek.value)}
+  seek.oninput=()=>{stopReplay();paint(+seek.value)}
+  $('play').onclick=()=>{
+    if(frameId)return stopReplay()
+    const first=performance.now()-(+seek.value===end?0:+seek.value)
+    $('play').textContent='Ⅱ Pause'
+    function tick(){
+      const t=Math.min(end,Math.round(performance.now()-first))
+      paint(t)
+      if(t>=end)stopReplay()
+      else frameId=requestAnimationFrame(tick)
+    }
+    tick()
+  }
+  paint(end)
+}
+
+function showReport(source,title,sections){
+  modal('Coach brief',`<article class="sheet"><div class="kicker">FAULTLINE &nbsp; / &nbsp; ${source} · EXPLORATORY</div>
+    <h2>${esc(title)}</h2>${sections.map(([h,p])=>`<section><h3>${h}</h3><p>${p}</p></section>`).join('')}</article>
+    <button class="primary" id="printBrief">${icon('download')}Print / Save PDF</button>`)
+  $('printBrief').onclick=()=>window.print()
+}
+window.addEventListener('beforeprint',()=>{
+  const sheet=document.querySelector('#modal[open] .sheet')
+  $('paper').replaceChildren()
+  if(sheet)$('paper').append(sheet.cloneNode(true))
+})
+window.addEventListener('afterprint',()=>$('paper').replaceChildren())
+function report(r,o){
+  const c=current(), s=c.statistics, other=c.rounds[match], note=reviews.get(noteKey(base,match))
+  const describeRow=row=>row?`${rnd(row)} · Patch ${esc(row.patch)} · ${row.times_ms.map(secs).join(' / ')} ${tags(row).map(esc).join(' · ')}`:'Unavailable'
+  const recovery=r&&available(r)?stress(rule,r.times_ms,'min_shift',delta,r.limit_ms):null
+  const nearMatch=o&&other&&near(o.proposed_ms,base,c.rounds,doc.tolerance_ms).includes(match)
+  const scope=rule.scope==='opponent_hypothesis'?'Scouting hypothesis':'Own rule · confirmation flagged'
+  const gapsText=rule.windows.map(([lo,hi],i)=>ms(policy==='relaxed'&&i===rule.windows.length-1?Math.min(lo,-rule.relaxed_ms):lo)+' to '+ms(hi)).join(' / ')
+  const exception=s.full-s.hits
+  const changed=note&&(note.policy!==policy||note.delta_ms!==delta||!same(rule,note.rule))
+  showReport(dataTag()+(editing?' · WHAT-IF MODE':' · FROZEN'),c.label,[
+    ['Frozen evidence',`${cap(c.side)} · ${scope} · ${names().join(' → ')}<br>${s.hits}/${s.full} complete windows paired the first two casts within 5 s. ${exception} outside that pairing. ${s.triggers} triggers · ${s.censored} censored. Conditional p = ${prob(s.conditional.p)}, q = ${prob(s.conditional.q)}. ${hint()}.`],
+    ['Scenario',`${modes[policy]} · Delay ${names().at(-2)} by ${ms(delta)} · Deadline ${ms(rule.deadline)} · Budget ${rule.total_budget_ms===null?'off':ms(rule.total_budget_ms)}<br>Allowed gaps · ${gapsText}`],
+    ['Schedule · '+cap(o?.status??'unknown'),`${explain(r,o)}<br>Proposed · ${o?o.proposed_ms.map(secs).join(' / '):'Unavailable'} · Min-Shift recovery · ${ms(recovery?.min_shift_ms)}${recovery?.status==='unknown'?' (outside horizon)':''}`],
+    ['Video check',`Baseline · ${describeRow(r)}<br>${nearMatch?'Near match':'Comparison'} · ${describeRow(other)}<br>Check setup and contact before treating similar timing as the same play.`],
+    ['Coach review',note?`${esc(note.label)} · Saved under ${modes[note.policy]} +${ms(note.delta_ms)}${changed?' · Different scenario':''}<br>${esc(note.memo)}`:'No review saved for this selection.'],
+    ['Limits',`${doc.source==='synthetic'?'Invented rounds.':'PRIVATE · Keep this licensed brief offline.'} Scenario edits leave statistics frozen. Timing alone cannot establish intent, ability effects or outcomes. Rule ${esc(c.rule_hash.slice(0,10))} (snapshot).`]
+  ])
+}
+
+;
 // app.js
 const $=id=>document.getElementById(id)
 const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
@@ -612,6 +911,7 @@ function toast(msg) {
   toastTimer=setTimeout(()=>$('toast').hidden=true,3300)
 }
 function modal(title,html) {
+  stopReplay()
   $('modalTitle').textContent=title
   $('content').innerHTML=html
   $('modal').showModal()
@@ -645,14 +945,15 @@ $('file').onchange=async e=>{
     $('notice').textContent='Snapshot rejected. '+err.message+' Current case retained.'
   }
 }
-function loadDoc(d) {
+function loadDoc(d,initial='stress') {
   generation++
   doc=d
   $('notice').hidden=true
-  tab='stress'
+  tab=initial
   selectCase(0)
 }
 function selectCase(i) {
+  field=false
   idx=i
   rule=structuredClone(current().rule)
   policy='min_shift'
@@ -683,7 +984,7 @@ $('choose').onclick=()=>{
   $('search').focus()
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()})
-$('help').onclick=()=>modal('Reading the workspace',`<p>Open a case from its name. Start with Signal / Cascade, Round 01. Switch from Fixed to Min-Shift to see how much the final cast must move. A paper schedule cannot establish tactical intent.</p>
+$('help').onclick=()=>modal('Reading the workspace',`<p>Scout Brief summarizes two Cloud9 series. The built-in replay uses invented cases. Play the proposed schedule or scrub through casts. Cast origins stay fixed. Select a case from its name. Start with Signal / Cascade, Round 01. Switch from Fixed to Min-Shift to see how much the final cast must move. A paper schedule cannot establish tactical intent.</p>
 <h3>Evidence boundaries</h3><p>The first two actions are tested over five seconds. Hits count timing pairs with a complete window. Censored means observation stopped before a follow-up could be confirmed. The timeline ends at 20 seconds or an earlier observation limit.</p>
 <p>In What-If Mode only the timing network and comparison change. Exact tests, curves, pairing controls and denominators always describe the imported snapshot.</p>
 <h3>Local only</h3><p>Only eligible participants may open licensed snapshots during the licensed period. No upload. Use a trusted offline copy. The rule hash detects inconsistencies, not the origin of a file.</p><p>Review notes stay in this tab until closed or refreshed. Exported notes and VOD pointers may be sensitive. Keep them local. The series index is local to the case, not a video timecode.</p>`)
@@ -703,13 +1004,23 @@ function syncMode() {
   if($('reset'))$('reset').disabled=!editing
   if($('freeze'))$('freeze').textContent=editing?'WHAT-IF MODE · Original p/q, curves and rotation frozen':`Frozen snapshot (+${ms(doc.shift_ms)} stress) · 5 s test window`
 }
-new IntersectionObserver(([entry])=>{
-  $('pinned').hidden=entry.isIntersecting||entry.boundingClientRect.bottom>0
-}).observe(document.querySelector('.identity .badges'))
+const sourceObserver=new IntersectionObserver(([entry])=>{
+  if(entry.target.isConnected&&!entry.target.closest('[hidden]'))$('pinned').hidden=entry.isIntersecting||entry.boundingClientRect.bottom>0
+})
 function render() {
   $('toast').hidden=true
   const c=current(), s=c.statistics
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab))
+  stopReplay()
+  document.querySelector('.heading').hidden=tab==='brief'
+  $('pinned').hidden=true
+  sourceObserver.disconnect()
+  if(tab==='brief'){
+    scoutBrief()
+    sourceObserver.observe(document.querySelector('.briefTop .badges'))
+    return
+  }
+  sourceObserver.observe(document.querySelector('.identity .badges'))
   $('source').textContent=dataTag()
   $('caseName').textContent=c.label
   $('scope').innerHTML=`${cap(c.side)} · ${c.rule.scope==='opponent_hypothesis'?'Scouting hypothesis':'Own rule · confirmation flagged'} · ${names().join(' → ')}`
@@ -747,13 +1058,14 @@ function stressView() {
     <div class="group contacts"><h3>Opening sample</h3><div id="counts"></div><div class="warning">${icon('alert')}${hint()}</div><div id="freeze"></div></div>
   </aside>
   <div class="stack">
-   <section class="panel network"><div class="row cap"><h2>${icon('network')}Timing network</h2>
+   <section class="panel network"><div class="row cap"><div class="row diagramTabs"><button id="networkTab">${icon('network')}Timing network</button>
+    <button id="fieldTab">${icon('target')}Cast origins</button></div>
     <div class="row meta"><span id="networkRound"></span><strong id="verdict"></strong></div></div>
-    <div id="graph"></div>
+    <div id="graph"></div><div id="transport"></div>
     <div id="result" aria-live="polite"></div>
    </section>
    <section class="comparison"><div class="row cap"><h2>${icon('compare')}Round comparison</h2>
-   <span class="muted" id="compareStatus"></span></div><div class="pair" id="pair"></div></section>
+   <span class="muted" id="compareStatus"></span><button id="openReport" class="btn">${icon('notes')}Coach brief</button></div><div class="pair" id="pair"></div></section>
   </div></div>`
   $('reset').onclick=()=>selectCase(idx)
   for(const key of ['delay','deadline','budget']) if($(key))$(key).oninput=()=>{
@@ -827,7 +1139,8 @@ function update() {
   $('networkRound').textContent=r?rnd(r):'No trigger'
   $('verdict').className=state
   $('verdict').innerHTML=`${icon(state==='feasible'?'check':state==='conflict'?'x':'help')}${cap(state)}`
-  $('graph').innerHTML=r?networkGraph(r,o):'<p>No observed trigger in this sample.</p>'
+  drawReplay(r,o)
+  $('openReport').onclick=()=>report(r,o)
   const slack=ok?margins(rule,r.times_ms):null, min=ok?run(r,'min_shift'):null
   $('result').innerHTML=`<div class="explain ${state}">${icon(state==='feasible'?'check':'alert')}<span>${explain(r,o)}</span></div>
     <div class="slacks">${[['Minimum shift',min?.min_shift_ms],['Fixed slack',slack?.fixed_slack_ms],['Adaptive max delay',slack?.adaptive_max_delta_ms]].map(([k,v],i)=>
@@ -915,7 +1228,13 @@ function refText(i) {
   return [dataTag(),describe(c),'Case '+(idx+1),rnd(r),'Patch '+r.patch,
     'Trace '+(i+1),'Freeze +'+secs(r.times_ms[0]),c.rule_hash.slice(0,10)].join(' | ')
 }
-const noteKey=(i,j)=>JSON.stringify([doc.source,idx,current().label,current().rule_hash,i,j,
+const snapshotIds=new WeakMap()
+let snapshotNumber=0
+function snapshotKey(){
+  if(!snapshotIds.has(doc))snapshotIds.set(doc,++snapshotNumber)
+  return snapshotIds.get(doc)
+}
+const noteKey=(i,j)=>JSON.stringify([snapshotKey(),doc.source,idx,current().label,current().rule_hash,i,j,
   current().rounds[i]?.times_ms,current().rounds[j]?.times_ms])
 function review(i,j) {
   const id=noteKey(i,j), note=reviews.get(id)
@@ -1066,7 +1385,7 @@ function evidenceView() {
 }
 try {
   await verifySnapshot(demo)
-  loadDoc(demo)
+  loadDoc(demo,'brief')
 } catch(e) {
   $('notice').hidden=false
   $('notice').textContent='Cannot verify demo. '+e.message

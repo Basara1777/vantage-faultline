@@ -17,8 +17,9 @@
 <header><div class="wrap row top">
 <div class="brand"><svg viewBox="0 0 38 36" aria-hidden="true"><path d="M1 3h36l-6 8H13l-3.5 5H24L5 34l5-11H0l9-13Z" fill="currentColor"/><path d="M26 16h5l-15 14Z" fill="currentColor"/></svg><span>FAULTLINE<small>VANTAGE</small></span></div>
 <nav aria-label="Analysis views">
-<button data-tab="stress" aria-pressed="true"><i data-icon="network"></i>Stress Test</button>
-<button data-tab="heat" aria-pressed="false"><i data-icon="grid"></i>Heatmap Illusion</button>
+<button data-tab="brief" aria-pressed="true"><i data-icon="target"></i>Scout Brief</button>
+<button data-tab="stress" aria-pressed="false"><i data-icon="network"></i>Stress Test</button>
+<button data-tab="heat" aria-pressed="false"><i data-icon="grid"></i>Heatmap<span class="wide"> Illusion</span></button>
 <button data-tab="evidence" aria-pressed="false"><i data-icon="chart"></i>Follow-Up<span class="wide"> Evidence</span></button>
 </nav>
 <div class="actions row">
@@ -28,7 +29,7 @@
 <button id="help" aria-label="Guide" title="Guide"><i data-icon="help"></i></button>
 </div></div></header>
 <main class="wrap" data-enter>
-<div class="heading">
+<div class="heading" hidden>
 <div class="identity">
 <div class="badges row"><span id="source"></span><span class="tag">Exploratory</span><span id="mode"></span></div>
 <h1><button id="choose" aria-haspopup="dialog"><span id="caseName">Loading cases</span><i data-icon="down"></i></button></h1>
@@ -42,6 +43,7 @@
 <footer class="row"><span><i data-icon="lock"></i>Offline workspace &nbsp; / &nbsp; Contract 2.0.0</span><span id="status"></span></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="row cap"><h2 id="modalTitle"></h2><button id="close" aria-label="Close"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
+<div id="paper"></div>
 <div id="toast" role="status" hidden></div>
 <div id="pinned" class="badges row" hidden></div>
 <noscript>JavaScript is required to run this offline analysis.</noscript>

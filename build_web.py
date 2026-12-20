@@ -20,7 +20,7 @@ def main():
         raise ValueError("The only distributable source is the generated demo")
     data = canonical(demo)
     scripts = ["const schema = " + canonical(json.loads(schema)), "const demo = " + data]
-    for file in (ROOT / "timing_engine.mjs", UI / "snapshot.js", UI / "app.js"):
+    for file in (ROOT / "timing_engine.mjs", UI / "snapshot.js", UI / "scouting.js", UI / "app.js"):
         scripts.append("// " + file.name + "\n" + file.read_text(encoding="utf8"))
     code = "\n;\n".join(scripts)
     if "</script" in code.lower():
@@ -28,7 +28,7 @@ def main():
     html = (UI/"shell.html").read_text(encoding="utf8")
     notice = (ROOT/"LICENSE").read_text(encoding="utf8")
     html = html.replace("<!doctype html>", "<!doctype html>\n<!--\n" + notice + "-->")
-    html = html.replace("/* STYLE */",(UI/"app.css").read_text(encoding="utf8"))
+    html = html.replace("/* STYLE */","\n".join((UI/f).read_text(encoding="utf8") for f in ("app.css","scouting.css")))
     html = html.replace("/* MODULE */",code)
     WEB.mkdir(exist_ok=True)
     for name,content in (("index.html",html),("synthetic.2.0.json",data)):

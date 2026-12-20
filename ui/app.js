@@ -42,6 +42,7 @@ function toast(msg) {
   toastTimer=setTimeout(()=>$('toast').hidden=true,3300)
 }
 function modal(title,html) {
+  stopReplay()
   $('modalTitle').textContent=title
   $('content').innerHTML=html
   $('modal').showModal()
@@ -75,14 +76,15 @@ $('file').onchange=async e=>{
     $('notice').textContent='Snapshot rejected. '+err.message+' Current case retained.'
   }
 }
-function loadDoc(d) {
+function loadDoc(d,initial='stress') {
   generation++
   doc=d
   $('notice').hidden=true
-  tab='stress'
+  tab=initial
   selectCase(0)
 }
 function selectCase(i) {
+  field=false
   idx=i
   rule=structuredClone(current().rule)
   policy='min_shift'
@@ -113,7 +115,7 @@ $('choose').onclick=()=>{
   $('search').focus()
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()})
-$('help').onclick=()=>modal('Reading the workspace',`<p>Open a case from its name. Start with Signal / Cascade, Round 01. Switch from Fixed to Min-Shift to see how much the final cast must move. A paper schedule cannot establish tactical intent.</p>
+$('help').onclick=()=>modal('Reading the workspace',`<p>Scout Brief summarizes two Cloud9 series. The built-in replay uses invented cases. Play the proposed schedule or scrub through casts. Cast origins stay fixed. Select a case from its name. Start with Signal / Cascade, Round 01. Switch from Fixed to Min-Shift to see how much the final cast must move. A paper schedule cannot establish tactical intent.</p>
 <h3>Evidence boundaries</h3><p>The first two actions are tested over five seconds. Hits count timing pairs with a complete window. Censored means observation stopped before a follow-up could be confirmed. The timeline ends at 20 seconds or an earlier observation limit.</p>
 <p>In What-If Mode only the timing network and comparison change. Exact tests, curves, pairing controls and denominators always describe the imported snapshot.</p>
 <h3>Local only</h3><p>Only eligible participants may open licensed snapshots during the licensed period. No upload. Use a trusted offline copy. The rule hash detects inconsistencies, not the origin of a file.</p><p>Review notes stay in this tab until closed or refreshed. Exported notes and VOD pointers may be sensitive. Keep them local. The series index is local to the case, not a video timecode.</p>`)
@@ -133,13 +135,23 @@ function syncMode() {
   if($('reset'))$('reset').disabled=!editing
   if($('freeze'))$('freeze').textContent=editing?'WHAT-IF MODE · Original p/q, curves and rotation frozen':`Frozen snapshot (+${ms(doc.shift_ms)} stress) · 5 s test window`
 }
-new IntersectionObserver(([entry])=>{
-  $('pinned').hidden=entry.isIntersecting||entry.boundingClientRect.bottom>0
-}).observe(document.querySelector('.identity .badges'))
+const sourceObserver=new IntersectionObserver(([entry])=>{
+  if(entry.target.isConnected&&!entry.target.closest('[hidden]'))$('pinned').hidden=entry.isIntersecting||entry.boundingClientRect.bottom>0
+})
 function render() {
   $('toast').hidden=true
   const c=current(), s=c.statistics
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab))
+  stopReplay()
+  document.querySelector('.heading').hidden=tab==='brief'
+  $('pinned').hidden=true
+  sourceObserver.disconnect()
+  if(tab==='brief'){
+    scoutBrief()
+    sourceObserver.observe(document.querySelector('.briefTop .badges'))
+    return
+  }
+  sourceObserver.observe(document.querySelector('.identity .badges'))
   $('source').textContent=dataTag()
   $('caseName').textContent=c.label
   $('scope').innerHTML=`${cap(c.side)} · ${c.rule.scope==='opponent_hypothesis'?'Scouting hypothesis':'Own rule · confirmation flagged'} · ${names().join(' → ')}`
@@ -177,13 +189,14 @@ function stressView() {
     <div class="group contacts"><h3>Opening sample</h3><div id="counts"></div><div class="warning">${icon('alert')}${hint()}</div><div id="freeze"></div></div>
   </aside>
   <div class="stack">
-   <section class="panel network"><div class="row cap"><h2>${icon('network')}Timing network</h2>
+   <section class="panel network"><div class="row cap"><div class="row diagramTabs"><button id="networkTab">${icon('network')}Timing network</button>
+    <button id="fieldTab">${icon('target')}Cast origins</button></div>
     <div class="row meta"><span id="networkRound"></span><strong id="verdict"></strong></div></div>
-    <div id="graph"></div>
+    <div id="graph"></div><div id="transport"></div>
     <div id="result" aria-live="polite"></div>
    </section>
    <section class="comparison"><div class="row cap"><h2>${icon('compare')}Round comparison</h2>
-   <span class="muted" id="compareStatus"></span></div><div class="pair" id="pair"></div></section>
+   <span class="muted" id="compareStatus"></span><button id="openReport" class="btn">${icon('notes')}Coach brief</button></div><div class="pair" id="pair"></div></section>
   </div></div>`
   $('reset').onclick=()=>selectCase(idx)
   for(const key of ['delay','deadline','budget']) if($(key))$(key).oninput=()=>{
@@ -257,7 +270,8 @@ function update() {
   $('networkRound').textContent=r?rnd(r):'No trigger'
   $('verdict').className=state
   $('verdict').innerHTML=`${icon(state==='feasible'?'check':state==='conflict'?'x':'help')}${cap(state)}`
-  $('graph').innerHTML=r?networkGraph(r,o):'<p>No observed trigger in this sample.</p>'
+  drawReplay(r,o)
+  $('openReport').onclick=()=>report(r,o)
   const slack=ok?margins(rule,r.times_ms):null, min=ok?run(r,'min_shift'):null
   $('result').innerHTML=`<div class="explain ${state}">${icon(state==='feasible'?'check':'alert')}<span>${explain(r,o)}</span></div>
     <div class="slacks">${[['Minimum shift',min?.min_shift_ms],['Fixed slack',slack?.fixed_slack_ms],['Adaptive max delay',slack?.adaptive_max_delta_ms]].map(([k,v],i)=>
@@ -345,7 +359,13 @@ function refText(i) {
   return [dataTag(),describe(c),'Case '+(idx+1),rnd(r),'Patch '+r.patch,
     'Trace '+(i+1),'Freeze +'+secs(r.times_ms[0]),c.rule_hash.slice(0,10)].join(' | ')
 }
-const noteKey=(i,j)=>JSON.stringify([doc.source,idx,current().label,current().rule_hash,i,j,
+const snapshotIds=new WeakMap()
+let snapshotNumber=0
+function snapshotKey(){
+  if(!snapshotIds.has(doc))snapshotIds.set(doc,++snapshotNumber)
+  return snapshotIds.get(doc)
+}
+const noteKey=(i,j)=>JSON.stringify([snapshotKey(),doc.source,idx,current().label,current().rule_hash,i,j,
   current().rounds[i]?.times_ms,current().rounds[j]?.times_ms])
 function review(i,j) {
   const id=noteKey(i,j), note=reviews.get(id)
@@ -496,7 +516,7 @@ function evidenceView() {
 }
 try {
   await verifySnapshot(demo)
-  loadDoc(demo)
+  loadDoc(demo,'brief')
 } catch(e) {
   $('notice').hidden=false
   $('notice').textContent='Cannot verify demo. '+e.message

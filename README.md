@@ -6,13 +6,21 @@ How long can a teammate wait and still complete an opening on time? FAULTLINE co
 
 ## Open the demo
 
-Download [web/index.html](web/index.html) and open the saved file in a modern browser. Everything required to run the three invented cases is embedded. No login, server, package installation or network connection is needed. The matching [synthetic snapshot](web/synthetic.2.0.json) is available for import testing.
+Open the [hosted demo](https://basara1777.github.io/vantage-faultline/) or download [web/index.html](web/index.html) and open the saved file in a modern browser. Everything required to run the three invented cases is embedded. No login, server, package installation or network connection is needed. The matching [synthetic snapshot](web/synthetic.2.0.json) is available for import testing.
+
+**Start with Scout Brief.** On Cloud9's Lotus attack, Arc Rose followed Haunt within five seconds in 12 of 13 complete windows. Which opening would you check on video? Start with the exception. The two later VCT Americas series produced 4/4 and 8/9 pairs. The conditional test had p = 0.00617 and BH q = 0.9692. The evidence leaves the dependency unconfirmed.
+
+Select **+1 s test** to read a separate scheduling exercise on 11 eligible baselines under a 15 s deadline. These are [published aggregate results](docs/VALIDATION_V2.md). No match events are embedded. Select **Open synthetic demo** to start an independent three-cast scenario. The synthetic rounds have no correspondence to the Cloud9 series.
 
 | Case | Try this | What to check |
 |---|---|---|
 | Signal / Cascade | Start at Round 01. Delay Veil by 1,000 ms. Select Fixed, Rigid Follow and Min-Shift. | The first two schedules conflict. Moving Dash by 301 ms preserves the minimum 1 ms gap. Click the budget number and compare 3,000 with 3,001 ms. |
 | Echo / Crosswind | Open Heatmap Illusion and switch to Within-Series Shifted Control. | Five pairs out of ten become zero while both players’ cast origin distributions remain identical. The exact conditional p-value uses the original paired sample. |
 | Drift / Terrace | Open Follow-Up Evidence, then inspect Round 03 in Stress Test. | An early elimination shortens observation. No follow-up was observed before the cutoff. |
+
+In **Stress Test**, press Play or scrub by millisecond. Switch between Observed and Proposed to replay either schedule on the network or the static 10 m origin grid. The verdict and comparison below always evaluate the proposal. A missing origin leaves the marker off the grid. The glyphs identify actions. The replay cannot reconstruct movement, projectiles or effects.
+
+**Coach brief** opens a printable review from Scout Brief or Stress Test. The latter includes active windows, original evidence, the selected comparison and a saved pair review. Use Print / Save PDF with a local destination. Keep licensed PDFs and notes on the authorized device. The examples fit one A4 page. Longer notes may add pages.
 
 Select the case title to search by team, map or skill. The left round is the baseline. The right round is a match within 250 ms **on every adjacent gap**, or a comparison if no match exists. The VOD pointer includes a case-local series number, round and time since freeze end. It cannot identify the broadcast timestamp on its own. Coach reviews stay in memory for the current tab. Export them before refreshing. Keep notes containing licensed references private.
 
@@ -21,11 +29,11 @@ Select the case title to search by team, map or skill. The left round is the bas
 - The top counts, curves, exact tests and shifted control describe the frozen first two actions. Hits count timing pairs within a complete five-second opportunity. An early follow-up can enter the all-trigger curve even if the full window was unavailable.
 - Editing a rule, policy or delay enters What-If Mode. The engine recomputes the eligible baseline set, timing constraints and nearby examples. The original statistical evidence stays frozen. Unknown indicates insufficient observation. Fixed slack and adaptive maximum delay apply to the perturbed action. Minimum shift is a separate calculation for the last action under Min-Shift.
 - Opponent rules are scouting hypotheses. A coach must confirm own-team requirements separately. The displayed origin is the caster’s position. The analysis makes no claim about ability effects, intent, causal impact or round outcomes.
-- The initial screen produced **zero qualifying demonstration pairs**. The alternative lead-delay measure remains exploratory. See the [frozen criteria](docs/PROTOCOL_V2.md) and [original validation](docs/VALIDATION_V2.md) in Chinese. The demo is synthetic. A coach study is pending.
+- The initial screen produced **zero qualifying demonstration pairs**. The alternative lead-delay measure remains exploratory. See the [frozen criteria](docs/PROTOCOL_V2.md) and [original validation](docs/VALIDATION_V2.md) in Chinese. Interactive traces are synthetic. A coach study is pending.
 
 ## Build, verify and host
 
-The build combines [the tested timing engine](timing_engine.mjs), the source files in [ui](ui), the frozen [JSON Schema](faultline-2.0.schema.json) and the output of `contract.synthetic()` into a single native module in HTML. It checks the schema digest and never reads a licensed snapshot. There is no external CDN. Deploy only the contents of **web/** as static files on GitHub Pages or Vercel over HTTPS. Use a dedicated static site with no injected analytics. To preview locally run `python -m http.server 8080 --bind 127.0.0.1 --directory web` and open `http://127.0.0.1:8080/`.
+The build combines [the tested timing engine](timing_engine.mjs), the source files in [ui](ui), the frozen [JSON Schema](faultline-2.0.schema.json) the published aggregate text and the output of `contract.synthetic()` into a single native module in HTML. It checks the schema digest and never reads a licensed snapshot. There is no external CDN. Deploy only the contents of **web/** as static files on GitHub Pages or Vercel over HTTPS. Use a dedicated static site with no injected analytics. To preview locally run `python -m http.server 8080 --bind 127.0.0.1 --directory web` and open `http://127.0.0.1:8080/`.
 
 Stable CPython 3.14 (tested on 3.14.11) with standard-library Zstandard, Node 24 for an independent cross-check, PowerShell and curl for selective download. Core analysis uses the standard library. The release check uses jsonschema. Run commands at the repository root. Browser checks use Playwright and Edge.
 
