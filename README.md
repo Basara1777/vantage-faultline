@@ -2,6 +2,8 @@
 
 **An offline VALORANT scouting workspace for coaches** · Cloud9 × JetBrains Sky’s The Limit · Tactical Scouting
 
+[Launch demo](https://basara1777.github.io/vantage-faultline/) · [Watch 2:50](https://www.youtube.com/watch?v=-ejRvO4s6HY) · [English evidence guide](docs/en/README.md) · [AI workflow and PyCharm](AI_SHOWCASE.md)
+
 How long can a teammate wait and still complete an opening on time? FAULTLINE compares four responses to a delayed cast. It connects the proposed timing to observed rounds with similar gaps and shows when the evidence runs out.
 
 ## Open the demo
@@ -10,7 +12,7 @@ Open the [hosted demo](https://basara1777.github.io/vantage-faultline/) or downl
 
 **Start with Scout Brief.** On Cloud9's Lotus attack, Arc Rose followed Haunt within five seconds in 12 of 13 complete windows. Which opening would you check on video? Start with the exception. The two later VCT Americas series produced 4/4 and 8/9 pairs. The conditional test had p = 0.00617 and BH q = 0.9692. The evidence leaves the dependency unconfirmed.
 
-Select **+1 s test** to read a separate scheduling exercise on 11 eligible baselines under a 15 s deadline. These are [published aggregate results](docs/VALIDATION_V2.md). No match events are embedded. Select **Open synthetic demo** to start an independent three-cast scenario. The synthetic rounds have no correspondence to the Cloud9 series.
+Select **+1 s test** to read a separate scheduling exercise on 11 eligible baselines under a 15 s deadline. These are [published aggregate results](docs/en/VALIDATION_V2.md). No match events are embedded. Select **Open synthetic demo** to start an independent three-cast scenario. The synthetic rounds have no correspondence to the Cloud9 series.
 
 | Case | Try this | What to check |
 |---|---|---|
@@ -29,11 +31,11 @@ Select the case title to search by team, map or skill. The left round is the bas
 - The top counts, curves, exact tests and shifted control describe the frozen first two actions. Hits count timing pairs within a complete five-second opportunity. An early follow-up can enter the all-trigger curve even if the full window was unavailable.
 - Editing a rule, policy or delay enters What-If Mode. The engine recomputes the eligible baseline set, timing constraints and nearby examples. The original statistical evidence stays frozen. Unknown indicates insufficient observation. Fixed slack and adaptive maximum delay apply to the perturbed action. Minimum shift is a separate calculation for the last action under Min-Shift.
 - Opponent rules are scouting hypotheses. A coach must confirm own-team requirements separately. The displayed origin is the caster’s position. The analysis makes no claim about ability effects, intent, causal impact or round outcomes.
-- The initial screen produced **zero qualifying demonstration pairs**. The alternative lead-delay measure remains exploratory. See the [frozen criteria](docs/PROTOCOL_V2.md) and [original validation](docs/VALIDATION_V2.md) in Chinese. Interactive traces are synthetic. A coach study is pending.
+- The initial screen produced **zero qualifying demonstration pairs**. The alternative lead-delay measure remains exploratory. See the [criteria and results](docs/en/VALIDATION_V2.md) and [two timing margins](docs/en/METHODOLOGY.md). Interactive traces are synthetic. The [coach study](docs/en/COACH_PILOT.md) is pending.
 
 ## Build, verify and host
 
-The build combines [the tested timing engine](timing_engine.mjs), the source files in [ui](ui), the frozen [JSON Schema](faultline-2.0.schema.json) the published aggregate text and the output of `contract.synthetic()` into a single native module in HTML. It checks the schema digest and never reads a licensed snapshot. There is no external CDN. Deploy only the contents of **web/** as static files on GitHub Pages or Vercel over HTTPS. Use a dedicated static site with no injected analytics. To preview locally run `python -m http.server 8080 --bind 127.0.0.1 --directory web` and open `http://127.0.0.1:8080/`.
+The build combines [the tested timing engine](timing_engine.mjs), the source files in [ui](ui), the frozen [JSON Schema](faultline-2.0.schema.json), the published aggregate text and the output of `contract.synthetic()` into a single native module in HTML. It checks the schema digest and never reads a licensed snapshot. There is no external CDN. Deploy only the contents of **web/** as static files on GitHub Pages or Vercel over HTTPS. Use a dedicated static site with no injected analytics. To preview locally run `python -m http.server 8080 --bind 127.0.0.1 --directory web` and open `http://127.0.0.1:8080/`.
 
 Stable CPython 3.14 (tested on 3.14.11) with standard-library Zstandard, Node 24 for an independent cross-check, PowerShell and curl for selective download. Core analysis uses the standard library. The release check uses jsonschema. Run commands at the repository root. Browser checks use Playwright and Edge.
 
@@ -90,6 +92,6 @@ The generic select function in international.py accepts event text, team ID, map
 
 ## Project evidence and license
 
-[AI workflow and JetBrains evidence](AI_SHOWCASE.md) · [Contract notes](docs/CONTRACT_V2.md) · [Research and methodology](docs/METHODOLOGY.md) · [Risk register](docs/RISK_REGISTER.md). Internal research documents are in Chinese.
+[AI workflow and JetBrains evidence](AI_SHOWCASE.md) · [Data audit](docs/en/DATA_AUDIT.md) · [Methodology](docs/en/METHODOLOGY.md) · [Validation](docs/en/VALIDATION_V2.md) · [Architecture and contract](docs/en/ARCHITECTURE.md). Earlier internal research notes are in Chinese.
 
 Original code, documentation and synthetic examples are available under the [MIT License](LICENSE). The MIT grant excludes third-party match data, restricted derivatives, logos and trademarks. VALORANT is a trademark of Riot Games. This independent project is not endorsed by Riot Games.

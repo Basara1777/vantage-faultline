@@ -1,8 +1,23 @@
 # FAULTLINE · AI workflow evidence
 
-## The question that changed the product
+[Launch the workbench](https://basara1777.github.io/vantage-faultline/) · [PyCharm at 02:18](https://www.youtube.com/watch?v=-ejRvO4s6HY&t=138s) · [Solver check at 02:28](https://www.youtube.com/watch?v=-ejRvO4s6HY&t=148s) · [English research guide](docs/en/README.md)
 
-Our initial question was whether we could identify a fragile opening from event data. Zero pairs passed the original screen. The owner kept that result and approved a narrower question. Given a timing rule, which responses still fit, and which rounds should a coach inspect? The [offline demo](web/index.html) lets a reviewer test this question without access to licensed matches.
+## The result I chose to keep
+
+I entered solo. I wanted to give coaches a way to spot fragile openings. Codex helped build the screen, and **zero of 551 pairs passed**. I kept the [negative result](docs/en/VALIDATION_V2.md) and changed the question. If a coach challenges one timing assumption, which responses still fit, and which round should they inspect first?
+
+| Decision | What the tools exposed | Evidence a judge can check |
+|---|---|---|
+| Separate the rosters | A name filter pooled two teams. The audit led to an exact identity check and separate reruns. | [Failing cases](https://github.com/Basara1777/vantage-faultline/commit/18a96d4) and [corrections](https://github.com/Basara1777/vantage-faultline/commit/99d0b50) |
+| Inspect the sign of the gap | A PyCharm breakpoint showed a gap of −20 ms and a median of −80 ms. The observed order must stay reversed even when the reference median is negative. | [Classification code](faultline.py) and [repeatable debugger driver](debug_verify.py) |
+| Split two meanings of “follow” | A Gemini review challenged the original policy. Codex turned the challenge into a regression case. PyCharm's bundled debugger verified the 301 ms recovery. | [Failing tests](https://github.com/Basara1777/vantage-faultline/commit/766450b), [solver change](https://github.com/Basara1777/vantage-faultline/commit/6ffce03) and [worked example](docs/en/METHODOLOGY.md#why-301-ms) |
+
+**Try the decision yourself.** Open the synthetic demo on Signal / Cascade, Round 01. With a 1,000 ms delay, Rigid Follow overshoots the deadline. Min-Shift moves the last cast by 301 ms. Reduce the budget to 3,000 ms and add one millisecond to see the verdict change.
+
+The [Devpost gallery](https://devpost.com/software/vantage-valorant-tactical-scouting) includes the cropped PyCharm test view from the video. The clean project passed 55 tests and skipped one licensed test. The [independent solver check](check_engine.cjs) matched Python on 1,152 synthetic scenarios. These checks measure software behavior. [Coach evaluation](docs/en/COACH_PILOT.md) is pending.
+
+<details>
+<summary>Development log · review decisions, debugger sessions and reproducibility</summary>
 
 ## Phase 2C · Making the exception visible
 
@@ -72,4 +87,6 @@ The four local report folders are review, review2, review3 and review4 under the
 
 Local commit **be29c57** contains the pilot source and tests. Eleven Python tests passed with data present. The original Node pass covered 454 rounds and 6,854 team casts before cohort correction. The corrected two-pilot replay covered 374 rounds and 5,863 casts. Edge tested two pages at 390 and 1280 pixels. One holdout showed four short pairs against 3.83 expected after conditioning on both casts. We retained the counterexample and dropped the stronger tactical claim.
 
-See [README](README.md) for current commands and [Validation V2](docs/VALIDATION_V2.md) for corrected denominators. The repository contains no licensed event files. No external submission or award is claimed.
+See [README](README.md) for current commands and [Validation V2](docs/en/VALIDATION_V2.md) for corrected denominators. The repository contains no licensed event files.
+
+</details>
